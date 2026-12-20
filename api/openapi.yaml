@@ -2252,6 +2252,68 @@ paths:
       x-mint:
         metadata:
           description: Start a checkout for a paid plan. Paid plans are not open yet, so this returns 503 billing_paused and charges nothing.
+  /v1/billing/checkout/verify:
+    post:
+      tags:
+        - Billing
+      operationId: verifyCheckoutReturn
+      summary: Verify a hosted checkout return (StreamPay)
+      description: |
+        Call this from the success or failure landing page. Send the invoice
+        id from the redirect (its `invoice_id` query param) as `invoiceId`. The redirect's own
+        `status` is never trusted: the server reads the invoice back from
+        StreamPay, checks that it belongs to the caller's account, checks the
+        amount and currency, and applies the plan through the same idempotent path
+        as the webhook. Calling it again for the same invoice is safe.
+        An invoice that belongs to another account, or an unknown invoice id,
+        answers `404 not_found`.
+        While billing is paused it answers `503 billing_paused`.
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - invoiceId
+              properties:
+                invoiceId:
+                  type: string
+                  maxLength: 128
+      responses:
+        '200':
+          description: The verified state of the checkout.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - paid
+                      - pending
+                      - failed
+                      - refunded
+                  planId:
+                    type:
+                      - string
+                      - 'null'
+                    description: Set when `status` is `paid`.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          description: The payment provider did not answer. Try again.
+        '503':
+          $ref: '#/components/responses/BillingPaused'
   /v1/billing/whitelist:
     get:
       tags:
