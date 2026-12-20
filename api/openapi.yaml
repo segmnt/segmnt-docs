@@ -2369,6 +2369,247 @@ paths:
           description: The payment provider did not answer. Try again.
         '503':
           $ref: '#/components/responses/BillingPaused'
+  /v1/billing/subscription:
+    get:
+      tags:
+        - Billing
+      operationId: getBillingSubscription
+      summary: Read the subscription state
+      description: |
+        The account's plan and subscription state for the billing page. With StreamPay
+        the live state (period, cancellation, scheduled plan change) is read back from
+        the provider. Needs `billing.read`. While billing is paused it answers the
+        local state only, with `checkoutAvailable: false`. A provider error answers
+        `502 billing_provider_error`.
+      security:
+        - session: []
+      responses:
+        '200':
+          description: The subscription state.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SubscriptionState'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          description: The payment provider did not answer (`billing_provider_error`). Try again.
+  /v1/billing/subscription/cancel:
+    post:
+      tags:
+        - Billing
+      operationId: cancelBillingSubscription
+      summary: Cancel the subscription at the period end
+      description: |
+        Needs `billing.write`. Access continues until `currentPeriodEnd`; the account
+        then moves to Free. Calling it again while a cancellation is pending answers
+        `200` with the current state. `404 not_found` when the account has no paid
+        StreamPay subscription.
+        Works when the active provider is StreamPay. While billing is paused it
+        answers `503 billing_paused`; with any other provider `400 provider_not_supported`.
+      security:
+        - session: []
+      responses:
+        '200':
+          description: The subscription state, now cancelling.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SubscriptionState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '502':
+          description: The payment provider did not answer (`billing_provider_error`). Try again.
+        '503':
+          description: Billing is paused (`billing_paused`) or not configured (`billing_unavailable`).
+  /v1/billing/subscription/resume:
+    post:
+      tags:
+        - Billing
+      operationId: resumeBillingSubscription
+      summary: Undo a pending cancellation
+      description: |
+        Needs `billing.write`. Calling it when the subscription is already active
+        answers `200` with the current state. `409 not_canceling` when the
+        cancelled period has already ended.
+        Works when the active provider is StreamPay. While billing is paused it
+        answers `503 billing_paused`; with any other provider `400 provider_not_supported`.
+      security:
+        - session: []
+      responses:
+        '200':
+          description: The subscription state, active again.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SubscriptionState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '502':
+          description: The payment provider did not answer (`billing_provider_error`). Try again.
+        '503':
+          description: Billing is paused (`billing_paused`) or not configured (`billing_unavailable`).
+  /v1/billing/subscription/change:
+    post:
+      tags:
+        - Billing
+      operationId: changeBillingPlan
+      summary: Schedule a plan change for the period end
+      description: |
+        Needs `billing.write`. The new plan starts at the next period end; the account
+        plan does not change now. `400 invalid_request` for a plan that is not sellable
+        or is the current plan. `409 subscription_canceling` while a cancellation is
+        pending. `503 billing_unavailable` when the plan has no StreamPay product id.
+        Works when the active provider is StreamPay. While billing is paused it
+        answers `503 billing_paused`; with any other provider `400 provider_not_supported`.
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - planId
+              properties:
+                planId:
+                  $ref: '#/components/schemas/PlanId'
+      responses:
+        '200':
+          description: The subscription state with `pendingChange` set.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SubscriptionState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '502':
+          description: The payment provider did not answer (`billing_provider_error`). Try again.
+        '503':
+          description: Billing is paused (`billing_paused`) or not configured (`billing_unavailable`).
+    delete:
+      tags:
+        - Billing
+      operationId: revertBillingPlanChange
+      summary: Revert the scheduled plan change
+      description: |
+        Needs `billing.write`. Answers `200` even when no change was scheduled.
+        Works when the active provider is StreamPay. While billing is paused it
+        answers `503 billing_paused`; with any other provider `400 provider_not_supported`.
+      security:
+        - session: []
+      responses:
+        '200':
+          description: The subscription state with `pendingChange` set to null.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SubscriptionState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '502':
+          description: The payment provider did not answer (`billing_provider_error`). Try again.
+        '503':
+          description: Billing is paused (`billing_paused`) or not configured (`billing_unavailable`).
+  /v1/billing/portal:
+    post:
+      tags:
+        - Billing
+      operationId: createBillingPortalSession
+      summary: Open the StreamPay customer portal
+      description: |
+        Needs `billing.read`. Creates a fresh single-use portal link for the account's
+        StreamPay subscription. Never cache or reuse the `url`. `404 not_found` when the
+        account has no StreamPay subscription.
+      security:
+        - session: []
+      responses:
+        '201':
+          description: A new portal session.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - url
+                properties:
+                  url:
+                    type: string
+                    format: uri
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '502':
+          description: The payment provider did not answer (`billing_provider_error`). Try again.
+        '503':
+          description: Billing is paused (`billing_paused`) or not configured (`billing_unavailable`).
   /v1/billing/whitelist:
     get:
       tags:
@@ -4156,6 +4397,88 @@ components:
           description: |
             When the checkout page stops working. `null` when the page does not
             expire.
+    SubscriptionState:
+      type: object
+      required:
+        - plan
+        - status
+        - provider
+        - currentPeriodStart
+        - currentPeriodEnd
+        - cancelAtPeriodEnd
+        - pendingChange
+        - checkoutAvailable
+        - canChangePlan
+        - canCancel
+        - canResume
+        - canOpenPortal
+      properties:
+        plan:
+          type: object
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: pro
+            name:
+              type: string
+              example: Pro
+        status:
+          type: string
+          enum:
+            - none
+            - active
+            - canceled
+            - past_due
+          description: '`none` when the account has no subscription (Free). A pending cancellation is `canceled` with a future `currentPeriodEnd`; access continues.'
+        provider:
+          type:
+            - string
+            - 'null'
+          enum:
+            - streampay
+            - null
+        currentPeriodStart:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        currentPeriodEnd:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        cancelAtPeriodEnd:
+          type: boolean
+        pendingChange:
+          type:
+            - object
+            - 'null'
+          required:
+            - planId
+            - effectiveAt
+          properties:
+            planId:
+              type: string
+              example: agency
+            effectiveAt:
+              type:
+                - string
+                - 'null'
+              format: date-time
+        checkoutAvailable:
+          type: boolean
+          description: True when billing is not paused and the active provider is configured.
+        canChangePlan:
+          type: boolean
+        canCancel:
+          type: boolean
+        canResume:
+          type: boolean
+        canOpenPortal:
+          type: boolean
     WhitelistJoinRequest:
       type: object
       required:
