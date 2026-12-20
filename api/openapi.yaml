@@ -1261,7 +1261,7 @@ paths:
         To go higher, contact support. Free and Pilot (by invitation) stop at their included hours
         and return `403` with `limit` = `monthly_uploads`. Upload hours count the
         processing hours of new uploads, as on the usage page. Extra upload hours
-        are recorded at 10 SAR per hour, before VAT; automatic billing for them
+        are recorded at 10 SAR per hour; automatic billing for them
         is coming soon. The stored-hours
         limit, the file size, the video length and the encode limit still apply.
 
@@ -2152,8 +2152,8 @@ paths:
         Upload hours past the plan's included hours are shown here by the
         `upload_hours` meter. The account owner also gets an e-mail when upload
         hours reach 80% of the included hours, at 100%, and for each extra hour
-        after that. Extra upload hours are recorded at 10 SAR per hour, before
-        VAT; automatic billing for them is coming soon.
+        after that. Extra upload hours are recorded at 10 SAR per hour;
+        automatic billing for them is coming soon.
       security:
         - session: []
       responses:
@@ -2174,8 +2174,36 @@ paths:
         - Billing
       operationId: listBillingPlans
       summary: List plans you can buy
+      description: |
+        List the plans on sale, with their prices and limits. Plan prices are
+        fixed in SAR; send `currency` to show them in another supported
+        currency for display only. Checkout is always in SAR. Paid plans may
+        not be open for sale yet.
       security:
         - session: []
+      parameters:
+        - name: currency
+          in: query
+          required: false
+          description: |
+            Display currency for the plan prices. Omit it or send `SAR` for the
+            SAR prices (`rate` is `1` and `rateUpdatedAt` is `null`). Any other
+            supported code converts each `data[].price.amount` to that
+            currency's smallest unit using `rate` (units of `currency` per
+            1 SAR). Display only: checkout is charged in SAR.
+          schema:
+            type: string
+            enum:
+              - SAR
+              - USD
+              - EUR
+              - GBP
+              - AED
+              - BHD
+              - KWD
+              - OMR
+              - QAR
+            default: SAR
       responses:
         '200':
           description: Plans on sale.
@@ -2185,19 +2213,46 @@ paths:
                 type: object
                 required:
                   - data
+                  - currency
+                  - baseCurrency
+                  - currencies
+                  - rate
+                  - rateUpdatedAt
                 properties:
                   data:
                     type: array
                     items:
                       $ref: '#/components/schemas/Plan'
+                  currency:
+                    $ref: '#/components/schemas/PlanCurrency'
+                  baseCurrency:
+                    type: string
+                    enum:
+                      - SAR
+                    description: The currency the plan prices are fixed in, and the currency of every checkout.
+                  currencies:
+                    type: array
+                    description: Every currency code the `currency` query parameter accepts.
+                    items:
+                      $ref: '#/components/schemas/PlanCurrency'
+                  rate:
+                    type: number
+                    description: Units of `currency` for 1 SAR (`1` for SAR).
+                  rateUpdatedAt:
+                    type:
+                      - string
+                      - 'null'
+                    format: date-time
+                    description: When the exchange-rate provider last updated the rate; `null` for SAR.
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '503':
+          $ref: '#/components/responses/PricingUnavailable'
       x-mint:
         metadata:
           description: List the plans on sale. Paid plans may not be open for sale yet.
-      description: |
-        List the plans on sale, with their prices and limits. Paid plans may not
-        be open for sale yet.
   /v1/billing/checkout:
     post:
       tags:
@@ -2756,6 +2811,12 @@ components:
             $ref: '#/components/schemas/Problem'
     BillingPaused:
       description: Paid plans are not on sale yet (`code` is `billing_paused`). Nothing was charged and no plan changed.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    PricingUnavailable:
+      description: Currency conversion is unavailable right now (`code` is `pricing_unavailable`). Try again or send currency `SAR`.
       content:
         application/problem+json:
           schema:
@@ -3785,8 +3846,8 @@ components:
           description: |
             Included watched minutes per period. Free, Starter and Pilot (by invitation)
             playback stops at this limit; Pro and Agency continue past it and
-            the extra time is billed at 5 SAR per 1,000 watched minutes before
-            VAT on the next invoice.
+            the extra time is billed at 5 SAR per 1,000 watched minutes on
+            the next invoice.
         verifiedDomains:
           type:
             - integer
@@ -3801,6 +3862,21 @@ components:
         whiteLabel:
           type: boolean
           description: Can hide our logo and brand the player.
+    PlanCurrency:
+      type: string
+      enum:
+        - SAR
+        - USD
+        - EUR
+        - GBP
+        - AED
+        - BHD
+        - KWD
+        - OMR
+        - QAR
+      description: |
+        A currency plan prices can be shown in. SAR is the base currency and
+        the currency of every checkout; any other code is a display conversion.
     Plan:
       type: object
       required:
@@ -3819,14 +3895,21 @@ components:
             - amount
             - currency
             - interval
-          description: Before VAT. VAT (15% in Saudi Arabia) is added at checkout when billing VAT mode is on.
+          description: |
+            Monthly plan price in the smallest unit of `currency`. When a
+            non-SAR `currency` is requested, `amount` is converted for display
+            from the SAR catalog price using the response `rate`; checkout is
+            always in SAR.
           properties:
             amount:
               type: integer
               minimum: 0
-              description: Smallest currency unit (halalas for SAR).
+              description: |
+                Smallest currency unit of `currency` (for example halalas for
+                SAR, cents for USD, fils for KWD).
             currency:
               type: string
+              description: Currency of `amount`; matches the requested `currency` query parameter (`SAR` when omitted).
               examples:
                 - SAR
             interval:
@@ -3893,7 +3976,7 @@ components:
               type: integer
               description: |
                 Watched minutes past the plan's included minutes in this
-                period, billed at 5 SAR per 1,000 watched minutes before VAT on
+                period, billed at 5 SAR per 1,000 watched minutes on
                 the next invoice (Pro and Agency only). `0` when under the
                 limit, when the plan has no limit, or when the plan is not
                 billed overage: Free, Starter and Pilot (by invitation) stop playback at the
