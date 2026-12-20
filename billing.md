@@ -18,7 +18,7 @@ This guide is written in simple English.
 - API: `https://api.segmnt.cloud`
 - Every billing call on this page uses your **session cookie** (the dashboard
   session). An API key cannot call them.
-- Prices are in **SAR per month, before VAT**.
+- Prices are in **SAR per month**.
 - The plans are **Starter**, **Pro** and **Agency**, but they are **not on sale
   yet** (billing is paused). The free plan is the default. A customer joins the
   [paid-plan whitelist](#3-join-the-paid-plan-whitelist) to ask for a paid plan.
@@ -94,7 +94,6 @@ Notes:
 - `price.amount` is in **halalas** (1 SAR = 100 halalas). `5900` halalas is
   59 SAR. This is the same unit the API uses everywhere.
 - `price.currency` is `SAR` and `price.interval` is `month`.
-- `price` is **before VAT**. See [VAT](#vat) below.
 - `limits` are the plan limits (stored hours, new uploads, watched minutes,
   domains, projects, quality and the logo). See
   [Usage and plan limits](/usage-and-limits) for what they mean.
@@ -216,9 +215,8 @@ curl -X POST "$BASE/v1/billing/checkout" \
 - The code is **checked before the payment provider is called**. An unknown,
   expired or used-up code answers `400 invalid_request` with a clear message, so
   the customer is never charged the full price by accident.
-- The discount is applied to the plan price **before VAT**: VAT (15%) is charged
-  on the discounted net, not on the full price.
-- The 15% VAT invoice shows the plan line and, when a code was applied, a second
+- The discount is applied to the plan price.
+- The invoice shows the plan line and, when a code was applied, a second
   **negative discount line**. The lines still add up to the invoice total.
 - The code is **counted only when a payment is confirmed**. A provider retry does
   not count the same code twice.
@@ -254,9 +252,9 @@ What happens on every verified event:
 1. The provider's secret token is checked with a constant-time compare.
 2. The webhook body is **never trusted**. We read the merchant invoice back
    from the provider API.
-3. The amount and currency are checked against the plan's fixed price
-   (plus 15% VAT when VAT mode is on).
-4. The payment, the 15% VAT invoice, the subscription and the account plan are
+3. The amount and currency are checked against the expected price (the plan
+   price after any discount).
+4. The payment, the invoice, the subscription and the account plan are
    written in **one batch**, so the event is applied once and cannot be applied
    half way.
 
@@ -330,22 +328,16 @@ Notes:
 The paid period is one calendar month from the payment, in UTC. A shorter month
 is clamped, so 31 January becomes 28 or 29 February.
 
-## VAT
+## Invoice lines and tax fields
 
-VAT is not on yet. Today VAT is **off**:
+The customer pays the plan price today. The webhook checks the paid amount
+against that price, so a payment that does not match the expected amount is
+refused with `400 billing_mismatch`.
 
-- When VAT is off, the customer pays the plan price and the invoice shows
-  `0` VAT.
-- When VAT mode is **on**, the amount is the plan price **plus 15%**, and the
-  invoice records the VAT.
-
-The webhook checks the paid amount with the same rule, so a payment that does
-not match the expected amount is refused. VAT is ZATCA's money, not segmnt
-revenue.
-
-The stored invoice **lines** carry the VAT: each line has `unitAmount` (net),
-`vatAmount` and `amount` (gross, net + VAT). So the lines add up to
-`invoices.total` when VAT mode is on.
+The stored invoice **lines** carry tax fields: each line has `unitAmount` (the
+net line amount), `vatAmount` (the tax on that line) and `amount` (the line
+total). The invoice record has `vat_amount`. Today the tax amounts are `0` and
+the customer pays the plan price. The lines add up to `invoices.total`.
 
 ## Not live yet
 
@@ -356,7 +348,7 @@ The stored invoice **lines** carry the VAT: each line has `unitAmount` (net),
   never stopped at the watched-minutes limit. The overage is recorded now (see
   [Usage and plan limits](/usage-and-limits)); folding it into the payment
   provider's invoice is a later step.
-- **The invoice PDF.** The 15% VAT invoice is written, but its PDF file is not
+- **The invoice PDF.** The invoice is written, but its PDF file is not
   built yet.
 
 ## Errors
@@ -395,7 +387,7 @@ The pause and the whitelist are proved by our API tests: checkout answers
 whitelist is idempotent per account+plan and account-scoped. The same tests keep
 the retained payment path
 covered for the day paid plans go on sale: a verified invoice applies the plan
-and the 15% VAT invoice, sequential invoice numbers, idempotent replay, and every
+and the invoice, sequential invoice numbers, idempotent replay, and every
 `400` refusal path. The live Moyasar sandbox run needs sandbox keys, so the
 end-to-end provider call is not run while billing is paused.
 

@@ -92,8 +92,8 @@ project, 1 verified domain, up to 720p, and our logo on the player.
 **Pilot** — a 30-day account for a trial, with no card. See
 [Usage and plan limits](/usage-and-limits).
 
-**Starter**, **Pro**, **Agency** — the paid plans, priced in SAR per month before
-VAT. Each raises the limits and the highest quality; Pro and Agency add
+**Starter**, **Pro**, **Agency** — the paid plans, priced in SAR per month.
+Each raises the limits and the highest quality; Pro and Agency add
 white-label. Paid plans are **Coming soon**: checkout is paused. See
 [Feature status](/status) and [Plans and payment](/billing).
 
