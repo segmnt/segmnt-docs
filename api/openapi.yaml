@@ -2226,6 +2226,14 @@ paths:
               properties:
                 planId:
                   $ref: '#/components/schemas/PlanId'
+                language:
+                  type: string
+                  enum:
+                    - ar
+                    - en
+                  description: |
+                    Language of the hosted checkout page. Any other value answers
+                    `400 invalid_request`. The default page language applies when omitted.
       responses:
         '201':
           description: Checkout created.
