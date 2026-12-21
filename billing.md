@@ -101,6 +101,25 @@ Notes:
   numbers you see on the site.
 - This call needs the session cookie. Without it you get `401 unauthorized`.
 
+### Prices in your currency (no sign-in)
+
+`GET /v1/public/prices` shows the same plans in the visitor's currency. It needs
+no key and no cookie, so the website can call it.
+
+```bash
+curl "$BASE/v1/public/prices?currency=USD"
+```
+
+- Without `currency`, the answer uses the visitor's country (from Cloudflare).
+  Countries with their own supported currency get it (for example `SA` gets
+  SAR and `US` gets USD). Euro-zone countries get EUR. Any other known country
+  gets USD. An unknown country gets SAR.
+- An explicit `currency` wins over the country.
+- The answer always says `"chargedCurrency": "SAR"`. Prices are shown in your
+  currency for reference only. Checkout is charged in SAR.
+- The rate comes from a public rate provider and is refreshed at most every
+  12 hours. `rateUpdatedAt` says when it was last updated.
+
 ## 2. Start a checkout
 
 Paid plans are not open yet. Checkout cannot start a payment and cannot change a

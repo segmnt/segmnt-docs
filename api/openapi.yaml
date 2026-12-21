@@ -2168,6 +2168,77 @@ paths:
       x-mint:
         metadata:
           description: 'Read the account''s plan limits and usage, plus the last three closed months. Read-only: it returns usage and limits, not prices.'
+  /v1/public/prices:
+    get:
+      tags:
+        - Billing
+      operationId: getPublicPrices
+      summary: Plan prices in the visitor's currency (public)
+      description: |
+        Public and unauthenticated: no key, no session, no cookie. The website
+        calls this to show the plans on sale in the visitor's currency.
+
+        Plan prices are fixed in SAR and converted with the same price engine
+        as `GET /v1/billing/plans`, with the same rounding. The answer is
+        display only: checkout is always charged in SAR, and `chargedCurrency`
+        says so on every answer.
+
+        Currency choice: an explicit `currency` wins. Without it, the visitor's
+        country (from Cloudflare) picks a supported currency: SA to SAR, US to
+        USD, GB to GBP, AE to AED, BH to BHD, KW to KWD, OM to OMR, QA to QAR,
+        euro-zone countries to EUR, and any other known country to USD. An
+        unknown or hidden country answers SAR with `detectedCountry: null`.
+
+        Caching: an explicit `currency` answer is the same for every visitor and
+        is cached for 5 minutes. A detected answer depends on the visitor and is
+        never shared (`Cache-Control: private, max-age=0`).
+
+        Rate limited per client IP. The website origins
+        (`https://segmnt.cloud`, `https://test.segmnt.cloud`) may read it
+        cross-origin with GET.
+      security: []
+      parameters:
+        - name: currency
+          in: query
+          required: false
+          description: |
+            Display currency. Omit it to use the visitor's country. An explicit
+            value wins over the country. `SAR` answers the SAR prices with
+            `rate` `1` and `rateUpdatedAt` `null`.
+          schema:
+            type: string
+            enum:
+              - SAR
+              - USD
+              - EUR
+              - GBP
+              - AED
+              - BHD
+              - KWD
+              - OMR
+              - QAR
+      responses:
+        '200':
+          description: Plans on sale, priced in the chosen display currency.
+          headers:
+            Cache-Control:
+              description: '`public, max-age=300` for an explicit `currency`; `private, max-age=0` when the currency comes from the visitor country.'
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicPrices'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          description: The conversion rate is unavailable and no cached rate exists (`code` is `pricing_unavailable`). SAR is never affected.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
   /v1/billing/plans:
     get:
       tags:
@@ -3760,6 +3831,97 @@ components:
           description: |
             Coming soon. Count of all matching videos, not just this page.
             Not returned yet, so do not rely on it today.
+    PublicPrices:
+      type: object
+      required:
+        - data
+        - baseCurrency
+        - currency
+        - chargedCurrency
+        - detectedCountry
+        - rate
+        - rateUpdatedAt
+      properties:
+        data:
+          type: array
+          description: The plans on sale (starter, pro, agency), in the display currency.
+          items:
+            type: object
+            required:
+              - id
+              - name
+              - price
+            properties:
+              id:
+                type: string
+                enum:
+                  - starter
+                  - pro
+                  - agency
+              name:
+                type: string
+              price:
+                type: object
+                required:
+                  - amount
+                  - currency
+                  - interval
+                properties:
+                  amount:
+                    type: integer
+                    description: Monthly price in the currency's smallest unit (halalas for SAR, fils for BHD, KWD and OMR).
+                  currency:
+                    type: string
+                    enum:
+                      - SAR
+                      - USD
+                      - EUR
+                      - GBP
+                      - AED
+                      - BHD
+                      - KWD
+                      - OMR
+                      - QAR
+                  interval:
+                    type: string
+                    enum:
+                      - month
+        baseCurrency:
+          type: string
+          enum:
+            - SAR
+        currency:
+          type: string
+          description: The display currency used for `data[].price`.
+          enum:
+            - SAR
+            - USD
+            - EUR
+            - GBP
+            - AED
+            - BHD
+            - KWD
+            - OMR
+            - QAR
+        chargedCurrency:
+          type: string
+          description: Always `SAR`. Checkout is charged in SAR whatever the display currency.
+          enum:
+            - SAR
+        detectedCountry:
+          type:
+            - string
+            - 'null'
+          description: The visitor's ISO-2 country when it set the currency. Null for an explicit `currency` and for an unknown or hidden country.
+        rate:
+          type: number
+          description: Units of `currency` per 1 SAR. `1` for SAR.
+        rateUpdatedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the rate provider last updated its rates. Null for SAR.
     DemoPlayback:
       type: object
       required:
