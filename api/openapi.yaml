@@ -2322,6 +2322,9 @@ paths:
         as the webhook. Calling it again for the same invoice is safe.
         An invoice that belongs to another account, or an unknown invoice id,
         answers `404 not_found`.
+        A paid invoice for an account that already has a live subscription is
+        not applied (the period is never reset) and answers `409 already_subscribed`;
+        support must refund that payment in StreamPay.
         While billing is paused it answers `503 billing_paused`.
       security:
         - session: []
@@ -2365,6 +2368,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '502':
           description: The payment provider did not answer. Try again.
         '503':
