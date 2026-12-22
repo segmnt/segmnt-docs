@@ -464,6 +464,7 @@ function segmntUpload(string $path, string $title): array
             $res = Http::retry(5, 1000)->withBody($data, 'application/octet-stream')
                 ->put($p['url'])->throw();
             $parts[] = ['partNumber' => $p['partNumber'], 'etag' => $res->header('ETag')];
+            unset($data, $res); // free this part before reading the next
         }
         fclose($file);
 
