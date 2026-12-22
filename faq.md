@@ -109,8 +109,8 @@ for it. A team hold can affect any plan. See [Moderation → Free accounts: the 
 
 ### What quality can I play?
 
-The free plan plays up to 720p. Starter plays up to 1080p. 4K playback is **Coming
-soon**. See [Usage and plan limits → Limits](/usage-and-limits#3-limits).
+The free plan plays up to 720p. Starter plays up to 1080p. Pro and Agency
+play up to 4K for videos up to 2 hours; longer videos play up to 1080p. See [Usage and plan limits → Limits](/usage-and-limits#3-limits).
 
 ### Can I hide your logo on the player?
 

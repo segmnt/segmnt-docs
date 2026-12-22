@@ -9,17 +9,16 @@ the video. We do not make new copies each time someone plays it.
 
 ## What we decided
 
-- We make these qualities: **360p**, **720p** and **1080p**. Each video gets
+- We make these qualities: **360p**, **720p**, **1080p**, **1440p** and
+  **2160p** (4K). Each video gets
   every quality up to its own height. We never make a quality taller than the
   original.
 - Your plan sets the highest quality. Free plays up to **720p**. The pilot and
-  Starter play up to **1080p**.
+  Starter play up to **1080p**. Pro and Agency play up to **2160p** (4K).
+- 1440p and 4K are for videos up to **2 hours**. A longer video gets up to 1080p.
 - Each quality is cut into **6-second segments**. Every quality has a break at
   the same points.
 - We keep your original file.
-
-**1440p** and **2160p** (4K) are **Coming soon**. We will list them as available
-only after they work in production.
 
 ## Why
 
@@ -32,6 +31,8 @@ only after they work in production.
 
 - A 480p original gets 360p and nothing taller. A 4K original on the Free plan
   gets up to 720p.
+- A video keeps the qualities of the plan it was uploaded under. If you move to a
+  higher plan, upload the video again to get the higher qualities.
 - The player picks the quality that fits the screen and the connection.
 - Quality limits come from your plan. See [Free plan limits](/how-it-works/free-plan-limits).
 

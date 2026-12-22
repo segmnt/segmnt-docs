@@ -34,13 +34,12 @@ A page with no label is **Available**.
 | Hold and removal notice | Available | When we hold or remove a video we e-mail the account owner with the reason, and a removal also sends the `video.removed` webhook. A legal matter is not notified. See [Reports and video review](/reports-and-review). |
 | Usage-threshold warning e-mails (80% / 100%) | Available | On paid plans we e-mail the account owner when watched minutes reach 80% and 100% of the plan limit. Free and Pilot plans get no e-mail. English only today. |
 | Resume an interrupted upload | Available | If a connection drops, ask for the upload status, send only the missing parts, and complete without ETags. See [Direct upload](/direct-upload#resume-an-interrupted-upload). |
+| 1440p and 4K playback | Available | Pro and Agency, for videos up to 2 hours. Longer videos play up to 1080p. A video keeps the qualities of the plan it was uploaded under. See [Video quality](/how-it-works/video-quality). |
 
 ## What is coming soon
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| 1440p and 4K renditions | Coming soon | The higher ladder is built, but no customer can reach it in production today. |
-| 4K playback through the CDN | Coming soon | 4K is not reachable while paid plans are not on sale. |
 | Viewer network binding (IP binding) | Available | An opt-in project setting, off by default, that binds a playback token to the viewer's network (IPv4 `/24`, IPv6 `/64`). Not DRM: viewers on the same network can still share a link. See [How playback protection works](/playback-protection#part-3-viewer-network-binding-optional). |
 | Automatic video review (frame check) | Coming soon | There is no automatic frame check on a live account yet. |
 | Free-plan review hold | Coming soon | A new free video is not held for review today. |

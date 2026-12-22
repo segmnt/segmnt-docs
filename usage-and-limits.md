@@ -138,9 +138,9 @@ Notes:
   of each month. The `start` is inclusive and the `end` is exclusive.
 - In `limits`, `null` means **no limit**.
 - `maxQuality` is the highest height you may play (`720` = 720p, `1080` = 1080p,
-  `2160` = 4K): Free plays up to 720p, Starter up to 1080p. Pro and Agency are
-  set to allow up to 4K, but 4K playback is **Coming soon** and not reachable
-  today. See [Feature status](/status). `whiteLabel` tells you if you may hide
+  `2160` = 4K): Free plays up to 720p, Starter up to 1080p, Pro and
+  Agency up to 4K for videos up to 2 hours. See
+  [Video quality](/how-it-works/video-quality). `whiteLabel` tells you if you may hide
   our logo.
 - `usage` is for the whole account: stored seconds now, watched minutes in the
   current period, and verified domains.
@@ -163,7 +163,7 @@ Notes:
 | Watched minutes | 2,000 per month | 20,000 | Per plan |
 | Verified domains | 1 | 3 | Per plan |
 | Projects | 1 | 3 | Per plan |
-| Highest quality | 720p | 1080p | Per plan (4K is Coming soon) |
+| Highest quality | 720p | 1080p | Per plan (up to 4K on Pro and Agency) |
 | Uploads open at once, per project | 10 | 10 | 10 |
 | Our logo on the player | Shown | — | Per plan |
 

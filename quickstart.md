@@ -389,17 +389,18 @@ but anyone who has it and a matching `Origin` can use it until it expires.
 ## Step 7: What are the limits?
 
 There is no DRM. A viewer who can play the video can record the screen, and we
-do not stop that. There is no bulk importer: start one upload per file. 1440p,
-4K and original-file download are **Coming soon**. Signed links and the domain
+do not stop that. There is no bulk importer: start one upload per file.
+Original-file download is **Coming soon**. Signed links and the domain
 lock stop casual sharing, not a determined viewer.
 
 - **No DRM.** We use signed playback links and a domain lock. We do not stop
   screen recording, and we do not call these controls DRM.
 - **No bulk importer.** Start one upload per file. There is no bulk import tool
   today.
-- **No 1440p or 4K playback yet.** We encode each upload into 360p, 720p and
-  1080p HLS renditions. 1440p, 4K and original-file download are
-  **Coming soon**.
+- **Quality depends on your plan.** Free gets up to 720p, Starter up to 1080p,
+  Pro and Agency up to 4K for videos up to 2 hours. See
+  [Video quality](/how-it-works/video-quality).
+- **No original-file download yet.** It is **Coming soon**.
 - **One domain per token.** A playback token is bound to one verified host. To
   play on two hosts, create one token for each host.
 
