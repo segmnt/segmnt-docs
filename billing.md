@@ -26,6 +26,11 @@ This page shows how to buy, change and cancel a plan. It takes about 5 minutes.
 1440p and 4K are for videos up to 2 hours. See
 [Video quality](/how-it-works/video-quality). There is no annual plan.
 
+Starter, Pro and Agency can upload past their included upload hours as pay as
+you go, up to 3 times those hours. For the price of an extra upload hour, see
+[Pricing](https://segmnt.cloud/pricing). The automatic charge is
+**Coming soon**.
+
 ## Buy a plan
 
 You need the account owner or a member with the billing role.

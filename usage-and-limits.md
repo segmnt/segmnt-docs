@@ -235,7 +235,8 @@ What stops depends on the plan:
 - **Upload hours on paid plans:** for example, Starter includes 5 upload hours a
   month, so uploads stop at 15 hours. The API then answers
   `403 plan_limit_reached` with `limit` = `monthly_uploads_cap`. To go higher,
-  contact support.
+  contact support. For the price of an extra upload hour, see
+  [Pricing](https://segmnt.cloud/pricing).
 - **Stored hours** are a hard limit on every plan. Pay as you go does not raise
   it.
 - **Watch time on Pro and Agency:** past the included minutes, extra watch time
