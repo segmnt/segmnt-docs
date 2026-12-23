@@ -4613,7 +4613,7 @@ components:
             - active
             - canceled
             - past_due
-          description: '`none` when the account has no subscription (Free). A pending cancellation is `canceled` with a future `currentPeriodEnd`; access continues.'
+          description: '`none` when the account has no subscription (Free). A pending cancellation is `canceled` with a future `currentPeriodEnd`; access continues. A subscription whose account is back on Free (for example after a refund) is `canceled` with null period dates.'
         provider:
           type:
             - string
