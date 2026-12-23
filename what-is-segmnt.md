@@ -4,7 +4,7 @@ description: What segmnt is, who it is for, when to use it, when not to, and how
 icon: "info"
 ---
 
-segmnt is signed-URL video infrastructure. You upload a video once, through the API or the dashboard. segmnt encodes it to adaptive HLS, stores it, and streams it on your own domain. By default, a video plays only when your server creates a playback token for it, and only on a domain you have verified. You can make one video [public](/playback-protection#protected-and-public-videos).
+segmnt is signed-URL video infrastructure. You upload a video once, through the API or the dashboard. segmnt encodes it to adaptive HLS, stores it, and streams it, locked to your domain. By default, a video plays only when your server creates a playback token for it, and only on a domain you have verified. You can make one video [public](/playback-protection#protected-and-public-videos).
 
 ## Who it is for
 

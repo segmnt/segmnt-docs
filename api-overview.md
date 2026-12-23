@@ -131,8 +131,8 @@ See [Organizations](/organizations) for members, roles and invitations. All orga
 | `GET` | [`/v1/demo/playback`](/api-reference/demo/create-a-demo-playback-token) | Create a demo playback token |
 
 To upload a video, see [Direct upload](/direct-upload). To rename it or **delete**
-it, see [Manage videos](/manage-videos). To let a browser upload on your own
-domain, see the browser upload token in [Direct upload](/direct-upload#browser).
+it, see [Manage videos](/manage-videos). To let a browser upload from your
+own site, see the browser upload token in [Direct upload](/direct-upload#browser).
 
 ### Webhooks, usage and billing
 

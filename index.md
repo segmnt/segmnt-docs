@@ -1,11 +1,11 @@
 ---
 title: "API docs: upload, encode and stream video"
 sidebarTitle: Overview
-description: "Upload video through one API. We encode, secure and stream it on your own domain, for course platforms and any product that needs video."
+description: "Upload video through one API. We encode, secure and stream it, locked to your domain, for course platforms and any product that needs video."
 icon: "house"
 ---
 
-segmnt is video infrastructure. Upload through one API and we encode, store, secure and stream it on your own domain. Use it for a course platform — or any product that needs video.
+segmnt is video infrastructure. Upload through one API and we encode, store, secure and stream it, locked to your domain. Use it for a course platform — or any product that needs video.
 
 Your viewers watch on **your** site, from **your** domain. Playback links are
 signed by default, so a copied link does not work anywhere else.

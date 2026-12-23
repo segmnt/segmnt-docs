@@ -199,7 +199,7 @@ stored hours. See [Usage and plan limits](/usage-and-limits) for the full rules.
 
 This part is for the developer at an agency, an edtech company or a course
 platform. It takes you from one embedded video to a live integration: your
-videos are encoded, protected videos play only on your own domain, and your server knows
+videos are encoded, protected videos are locked to your domain, and your server knows
 when each video is ready.
 
 ## Pick the right API key

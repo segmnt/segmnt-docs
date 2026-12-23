@@ -96,7 +96,7 @@ checked. No auth header is needed.
 
 Read the `ETag` response header and keep it with the part number.
 Browsers can read `ETag` because our storage exposes it in CORS. See
-[Browser](#browser) for what a browser can and cannot do on your own domain.
+[Browser](#browser) for what a browser can and cannot do on your own site.
 
 You can send parts in parallel (4 at a time is a good start) and in any order.
 
@@ -482,7 +482,7 @@ PHP `memory_limit` of at least 512 MB, or stream the part.
 
 ## Browser
 
-A browser can upload **on your own domain** with a **browser upload token**. The
+A browser can upload **from your own site** with a **browser upload token**. The
 token is short-lived, single-use and capped in size. Your server creates it; the
 browser never sees your API key.
 
