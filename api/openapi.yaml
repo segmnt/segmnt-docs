@@ -2248,8 +2248,7 @@ paths:
       description: |
         List the plans on sale, with their prices and limits. Plan prices are
         fixed in SAR; send `currency` to show them in another supported
-        currency for display only. Checkout is always in SAR. Paid plans may
-        not be open for sale yet.
+        currency for display only. Checkout is always in SAR.
       security:
         - session: []
       parameters:
@@ -2323,7 +2322,7 @@ paths:
           $ref: '#/components/responses/PricingUnavailable'
       x-mint:
         metadata:
-          description: List the plans on sale. Paid plans may not be open for sale yet.
+          description: List the plans on sale.
   /v1/billing/checkout:
     post:
       tags:
@@ -2331,12 +2330,12 @@ paths:
       operationId: createCheckout
       summary: Start a checkout
       description: |
-        Paid plans are not open yet. This call returns `503 billing_paused`.
-        Nothing is charged and no plan changes. Join the paid-plan whitelist with
-        `POST /v1/billing/whitelist` and we contact you when paid plans open.
+        Returns a checkout page. The plan changes only after the payment is
+        confirmed.
 
-        Once paid plans open, this call returns a checkout page, and the plan
-        changes only after the payment is confirmed.
+        An account that already has a live paid subscription answers
+        `409 already_subscribed`: use Change plan or Resume subscription instead.
+        While billing is paused it answers `503 billing_paused`.
       security:
         - session: []
       parameters:
@@ -2377,25 +2376,23 @@ paths:
           $ref: '#/components/responses/BillingPaused'
       x-mint:
         metadata:
-          description: Start a checkout for a paid plan. Paid plans are not open yet, so this returns 503 billing_paused and charges nothing.
+          description: Start a checkout for a paid plan. The plan changes only after the payment is confirmed.
   /v1/billing/checkout/verify:
     post:
       tags:
         - Billing
       operationId: verifyCheckoutReturn
-      summary: Verify a hosted checkout return (StreamPay)
+      summary: Verify a hosted checkout return
       description: |
-        Call this from the success or failure landing page. Send the invoice
-        id from the redirect (its `invoice_id` query param) as `invoiceId`. The redirect's own
-        `status` is never trusted: the server reads the invoice back from
-        StreamPay, checks that it belongs to the caller's account, checks the
-        amount and currency, and applies the plan through the same idempotent path
-        as the webhook. Calling it again for the same invoice is safe.
-        An invoice that belongs to another account, or an unknown invoice id,
-        answers `404 not_found`.
-        A paid invoice for an account that already has a live subscription is
-        not applied (the period is never reset) and answers `409 already_subscribed`;
-        support must refund that payment in StreamPay.
+        Call this from the success or failure landing page. Send the invoice id from
+        the redirect (its `invoice_id` query param) as `invoiceId`. The redirect's own
+        `status` is never trusted: the server reads the invoice back from the payment
+        provider, checks that it belongs to the caller's account, checks the amount and
+        currency, and then applies the plan. Calling it again for the same invoice is
+        safe. An invoice that belongs to another account, or an unknown invoice id,
+        answers `404 not_found`. A paid invoice for an account that already has a live
+        subscription is not applied and answers `409 already_subscribed`; contact
+        support to refund that payment.
         While billing is paused it answers `503 billing_paused`.
       security:
         - session: []
@@ -2452,11 +2449,10 @@ paths:
       operationId: getBillingSubscription
       summary: Read the subscription state
       description: |
-        The account's plan and subscription state for the billing page. With StreamPay
-        the live state (period, cancellation, scheduled plan change) is read back from
-        the provider. Needs `billing.read`. While billing is paused it answers the
-        local state only, with `checkoutAvailable: false`. A provider error answers
-        `502 billing_provider_error`.
+        The account's plan and subscription state for the billing page (period,
+        cancellation, scheduled plan change). Needs `billing.read`. While billing is
+        paused it answers the stored state only, with `checkoutAvailable: false`. A
+        payment provider error answers `502 billing_provider_error`.
       security:
         - session: []
       responses:
@@ -2487,9 +2483,8 @@ paths:
         Needs `billing.write`. Access continues until `currentPeriodEnd`; the account
         then moves to Free. Calling it again while a cancellation is pending answers
         `200` with the current state. `404 not_found` when the account has no paid
-        StreamPay subscription.
-        Works when the active provider is StreamPay. While billing is paused it
-        answers `503 billing_paused`; with any other provider `400 provider_not_supported`.
+        subscription.
+        While billing is paused it answers `503 billing_paused`.
       security:
         - session: []
       responses:
@@ -2526,10 +2521,9 @@ paths:
       summary: Undo a pending cancellation
       description: |
         Needs `billing.write`. Calling it when the subscription is already active
-        answers `200` with the current state. `409 not_canceling` when the
-        cancelled period has already ended.
-        Works when the active provider is StreamPay. While billing is paused it
-        answers `503 billing_paused`; with any other provider `400 provider_not_supported`.
+        answers `200` with the current state. `409 not_canceling` when the cancelled
+        period has already ended.
+        While billing is paused it answers `503 billing_paused`.
       security:
         - session: []
       responses:
@@ -2568,9 +2562,8 @@ paths:
         Needs `billing.write`. The new plan starts at the next period end; the account
         plan does not change now. `400 invalid_request` for a plan that is not sellable
         or is the current plan. `409 subscription_canceling` while a cancellation is
-        pending. `503 billing_unavailable` when the plan has no StreamPay product id.
-        Works when the active provider is StreamPay. While billing is paused it
-        answers `503 billing_paused`; with any other provider `400 provider_not_supported`.
+        pending.
+        While billing is paused it answers `503 billing_paused`.
       security:
         - session: []
       requestBody:
@@ -2617,8 +2610,7 @@ paths:
       summary: Revert the scheduled plan change
       description: |
         Needs `billing.write`. Answers `200` even when no change was scheduled.
-        Works when the active provider is StreamPay. While billing is paused it
-        answers `503 billing_paused`; with any other provider `400 provider_not_supported`.
+        While billing is paused it answers `503 billing_paused`.
       security:
         - session: []
       responses:
@@ -2652,11 +2644,11 @@ paths:
       tags:
         - Billing
       operationId: createBillingPortalSession
-      summary: Open the StreamPay customer portal
+      summary: Open the customer portal
       description: |
-        Needs `billing.read`. Creates a fresh single-use portal link for the account's
-        StreamPay subscription. Never cache or reuse the `url`. `404 not_found` when the
-        account has no StreamPay subscription.
+        Needs `billing.read`. Creates a fresh single-use link to the customer portal
+        for the account's subscription. Never cache or reuse the `url`. `404 not_found`
+        when the account has no subscription.
       security:
         - session: []
       responses:
@@ -2693,8 +2685,8 @@ paths:
       operationId: listPlanWhitelist
       summary: List the account's paid-plan whitelist entries
       description: |
-        The account's own whitelist entries. Paid plans are not on sale yet, so a
-        customer joins this list instead of checking out.
+        The account's own whitelist entries. An entry records interest only; to
+        buy a plan, use `POST /v1/billing/checkout`.
       security:
         - session: []
       responses:
@@ -3127,7 +3119,7 @@ components:
           schema:
             $ref: '#/components/schemas/Problem'
     BillingPaused:
-      description: Paid plans are not on sale yet (`code` is `billing_paused`). Nothing was charged and no plan changed.
+      description: Billing is paused (`code` is `billing_paused`). Nothing was charged and no plan changed.
       content:
         application/problem+json:
           schema:
@@ -4604,9 +4596,6 @@ components:
           type:
             - string
             - 'null'
-          enum:
-            - streampay
-            - null
         currentPeriodStart:
           type:
             - string
@@ -4658,7 +4647,7 @@ components:
             - string
             - 'null'
           maxLength: 254
-          description: Optional contact address for the launch. Defaults to the account owner's e-mail when omitted.
+          description: Optional contact address. Defaults to the account owner's e-mail when omitted.
     WhitelistEntry:
       type: object
       required:

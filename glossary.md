@@ -94,11 +94,12 @@ project, 1 verified domain, up to 720p, and our logo on the player.
 
 **Starter**, **Pro**, **Agency** — the paid plans, priced in SAR per month.
 Each raises the limits and the highest quality; Pro and Agency add
-white-label. Paid plans are **Coming soon**: checkout is paused. See
-[Feature status](/status) and [Plans and payment](/billing).
+white-label. You pay monthly in the dashboard. See
+[Plans and payment](/billing).
 
-**Overage** — extra watched minutes past a plan limit. Overage is **Coming
-soon**: today Free, Starter and Pilot stop playback at the limit.
+**Overage** — extra watched minutes past a plan limit. Free, Starter and Pilot
+stop playback at the limit. Pro and Agency keep playing, and the extra minutes
+are recorded. The automatic charge for them is **Coming soon**.
 
 ## Where to go next
 

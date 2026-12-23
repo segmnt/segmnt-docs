@@ -114,8 +114,8 @@ play up to 4K for videos up to 2 hours; longer videos play up to 1080p. See [Usa
 
 ### Can I hide your logo on the player?
 
-Not today. Hiding the logo (white-label) needs a paid plan, and paid plans are
-**Coming soon**. See [Plans and payment](/billing).
+Yes, on the **Pro** and **Agency** plans (white-label). See
+[Plans and payment](/billing).
 
 ### How do I embed a video on my site?
 
@@ -137,8 +137,9 @@ domain. A copied link answers `403` on another domain. See
 
 ### What about prices and payment?
 
-The free plan works today. Paid plans are **Coming soon**, and checkout is paused.
-See [Plans and payment](/billing) for the plan list and the paid-plan whitelist.
+The Free plan needs no payment. You can pay monthly in SAR for **Starter**,
+**Pro** or **Agency** in the dashboard. See [Plans and payment](/billing) for the
+prices and how to buy.
 
 ## Where to go next
 

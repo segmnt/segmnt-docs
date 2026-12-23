@@ -20,8 +20,8 @@ fixed limits. This page explains why, and what happens at each limit.
 
 - When you reach the watched-minutes limit, playback stops until the next UTC
   month starts.
-- Free does not charge overage. Paid plans are not on sale yet, so a limit
-  stays in place until the next month.
+- Free does not charge overage, so a limit stays in place until the next month.
+  A [paid plan](/billing) has higher limits.
 
 ## Why
 
@@ -39,5 +39,5 @@ fixed limits. This page explains why, and what happens at each limit.
 ## Related pages
 
 - [Usage and plan limits](/usage-and-limits) — read your limits and usage.
-- [Plans and payment](/billing) — the paid plans and the whitelist.
+- [Plans and payment](/billing) — the paid plans and how to buy one.
 - [How it works and why](/how-it-works) — all the choices in this section.

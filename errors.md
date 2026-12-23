@@ -92,8 +92,7 @@ CDN are marked **CDN**.
 | 400 | `invalid_parts` | The upload `parts` do not match the data we stored. | Send the parts you uploaded, with the `etag` from each part upload. If that fails, start a new upload. | No |
 | 400 | `invalid_state` | The sign-in flow expired or changed. | Start sign-in again. | No |
 | 400 | `auth_denied` | The user cancelled sign-in, or the provider sent an error. | Ask the user to sign in again. | No |
-| 400 | `billing_mismatch` | **Payment provider webhook only.** A verified payment does not match the order (amount, currency, plan or account). No plan change was made. | Check the invoice in the provider dashboard. | No |
-| 401 | `invalid_signature` | **Payment provider webhook only.** The webhook secret is wrong, or there is no invoice to reconcile. | Check the provider's webhook secret. | No |
+| 400 | `billing_mismatch` | The payment does not match the order. No plan change was made. | Do not pay again. Contact us. | No |
 | 401 | `unauthorized` | The session or API key is missing, wrong, expired or revoked. For a browser upload token: missing, wrong, forged or expired. | Send a valid key or session. For an upload token, mint a new one. | Only with a new credential |
 | 403 | `plan_limit_reached` | The account is over a plan limit: stored hours, new uploads, projects, verified domains, file size, the upload token's `maxSizeBytes`, or the watched minutes. **CDN:** the quality is above the plan, or the plan plays only in our own player and the request comes from another page. | API: delete something, wait for the period to end, or change plan. CDN: play a lower quality, or use the embed code. | No |
 | 403 | `forbidden` | **Coming soon:** your account role does not allow this action. | Ask an account owner or admin to do it. | No |
@@ -128,7 +127,7 @@ CDN are marked **CDN**.
 | 503 | `storage_unavailable` | Video storage is down for a moment. On create, retry the upload. On complete, retry the complete call. | Retry the same call with backoff. | Yes, with backoff |
 | 503 | `block_check_unavailable` | **CDN. Coming soon:** we could not finish the playback check. This is temporary and not a problem with your video or your plan. | Retry after the `Retry-After` seconds (5). | Yes, after `Retry-After` |
 | 503 | `not_configured` | The feature is not turned on yet, such as sign-in or webhooks. | Nothing to fix on your side. Contact us if it stays. | No |
-| 503 | `billing_paused` | Paid plans are not on sale yet. Nothing was charged. | Join the paid-plan list. See [Plans and payment](/billing). | No |
+| 503 | `billing_paused` | Online payment is paused for now. Nothing was charged. | Try again later. Contact us if it stays. | Later |
 | 503 | `billing_unavailable` | Online payment is not set up. | Ask us for a manual invoice. | No |
 | 503 | `upload_not_configured` | Upload token signing is not turned on yet. | Nothing to fix on your side. | No |
 | 503 | `playback_not_configured` | Playback signing is not turned on yet. | Nothing to fix on your side. | No |
@@ -205,8 +204,8 @@ same token. Create tokens on your server each time you show a video. See
   request, get a new credential or token, or wait for the state to change. The
   one exception is a key-prefix `conflict` (409): retry it once.
 - **Do not retry in a loop** a `503` with a `not_configured`, `*_not_configured`,
-  `billing_paused` or `billing_unavailable` code. Nothing changes until we change
-  the setup.
+  `billing_unavailable` code. Nothing changes until we change the setup. A
+  `billing_paused` answer can end later, so try again later, not in a loop.
 
 ## Where to go next
 

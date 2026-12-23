@@ -177,9 +177,8 @@ Notes:
   created: deleting frees stored hours, not the new-upload counter.
 - The pilot runs for 30 days and needs no credit card. When it ends, the account
   returns to its plan (usually Free).
-- Paid plan numbers come from the plan catalog. Paid plans are not on sale yet;
-  see [Plans, payment and the paid-plan whitelist](/billing) for the prices and
-  how to join the paid-plan whitelist.
+- Paid plan numbers come from the plan catalog. See
+  [Plans and payment](/billing) for the prices and how to buy a plan.
 - **Encoding has no slot limit for your account.** Videos from all customers go
   into one shared encode queue. They start in arrival order as the encoder has
   room. A complete-upload for a valid upload always answers `202`, even when many
@@ -230,8 +229,9 @@ What stops depends on the plan:
 - **Free, Starter and Pilot:** uploads stop at the limit, and playback stops at
   the watched-minutes limit. Starter's wall is watch time.
 - **Pro and Agency:** uploads stop at the limit. Playback never stops: past the
-  included minutes, extra watch time is 5 SAR per 1,000 watched minutes and is
-  added to your next invoice. No "call sales" wall and no sudden stop.
+  included minutes, extra watch time is recorded at 5 SAR per 1,000 watched
+  minutes. The automatic charge for it is **Coming soon**. No "call sales" wall
+  and no sudden stop.
 
 For Free, Starter and Pilot playback we stop issuing **new** playback links. A
 link that was already issued keeps working until it expires (4 hours by
@@ -242,10 +242,9 @@ stops.
 `usage.overageMinutes`. This number is **always `0` for Free, Starter and
 Pilot**: those plans stop playback at the watched-minutes limit, so they are
 never billed for overage. The pay-as-you-go amount applies only to **Pro and
-Agency**, where you can see it here before the next invoice. The overage is
-billed per **started minute** past the limit, from the raw watched seconds, and
-it appears on your **next invoice**. The overage record is written now; adding
-it to the payment provider's invoice is a later step.
+Agency**, where you can see it here. The overage is counted per **started
+minute** past the limit, from the raw watched seconds. It is recorded now. The
+automatic charge for it is **Coming soon**.
 
 You do not lose data. [Delete videos](/manage-videos#delete-a-video) or remove
 domains to go back under a limit, or upgrade to raise it. When the month (or the
@@ -294,6 +293,6 @@ The route behaviour and the limit checks are also covered by our API unit tests.
 
 - [Free plan limits](/how-it-works/free-plan-limits) — why the Free plan has its limits.
 - [Pilot](/how-it-works/pilot) — what a pilot account is and how one starts.
-- [Plans, payment and the paid-plan whitelist](/billing) — the paid plans.
+- [Plans and payment](/billing) — the paid plans.
 - [Create playback tokens on your server](/playback-tokens) — a token carries the plan's highest quality.
 - [Errors](/errors) — every code, including `403 plan_limit_reached`.

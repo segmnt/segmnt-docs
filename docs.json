@@ -49,6 +49,14 @@
     {
       "source": "/errors/:code",
       "destination": "/errors"
+    },
+    {
+      "source": "/api-reference/billing/verify-a-hosted-checkout-return-*",
+      "destination": "/api-reference/billing/verify-a-hosted-checkout-return"
+    },
+    {
+      "source": "/api-reference/billing/open-the-s*",
+      "destination": "/api-reference/billing/open-the-customer-portal"
     }
   ],
   "navigation": {

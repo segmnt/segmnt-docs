@@ -186,9 +186,8 @@ stored hours. See [Usage and plan limits](/usage-and-limits) for the full rules.
 
 ## When you need more
 
-- **Hide our logo (white-label).** It needs a paid plan. Paid plans are
-  **Coming soon** — we do not promise a price or a date here. See
-  [Plans and payment](/billing).
+- **Hide our logo (white-label).** It is on the **Pro** and **Agency**
+  plans. See [Plans and payment](/billing).
 - **Your system told when a video changes** —
   [Connect webhooks](#connect-webhooks) below.
 - **A whole library from another host** —

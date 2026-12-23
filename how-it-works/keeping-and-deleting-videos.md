@@ -24,9 +24,6 @@ delete a video or when a plan stops. The full policy is on the
 - **Legal matters.** If the law requires us to keep a file, we keep it while the
   matter is open.
 
-Paid plans are not on sale yet. The plan-end rule does not apply to any account
-today.
-
 ## Why
 
 - We delete on your request, so you control your files.
