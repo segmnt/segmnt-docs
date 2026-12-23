@@ -35,6 +35,8 @@ A page with no label is **Available**.
 | Usage-threshold warning e-mails (80% / 100%) | Available | On paid plans we e-mail the account owner when watched minutes reach 80% and 100% of the plan limit. Free and Pilot plans get no e-mail. English only today. |
 | Resume an interrupted upload | Available | If a connection drops, ask for the upload status, send only the missing parts, and complete without ETags. See [Direct upload](/direct-upload#resume-an-interrupted-upload). |
 | 1440p and 4K playback | Available | Pro and Agency, for videos up to 2 hours. Longer videos play up to 1080p. A video keeps the qualities of the plan it was uploaded under. See [Video quality](/how-it-works/video-quality). |
+| Paid plans and checkout | Available | Pay monthly for Starter, Pro or Agency with mada, Visa or Mastercard, in SAR. Change or cancel in the dashboard. See [Plans and payment](/billing). |
+| White-label player | Available | Your own logo and colours, on Pro and Agency. |
 
 ## What is coming soon
 
@@ -43,8 +45,7 @@ A page with no label is **Available**.
 | Viewer network binding (IP binding) | Available | An opt-in project setting, off by default, that binds a playback token to the viewer's network (IPv4 `/24`, IPv6 `/64`). Not DRM: viewers on the same network can still share a link. See [How playback protection works](/playback-protection#part-3-viewer-network-binding-optional). |
 | Automatic video review (frame check) | Coming soon | There is no automatic frame check on a live account yet. |
 | Free-plan review hold | Coming soon | A new free video is not held for review today. |
-| Paid plans, checkout and overage | Coming soon | Plans and prices are listed; checkout is paused. See [Plans and payment](/billing). |
-| White-label player | Coming soon | Built, and it needs a paid plan. Paid plans are not on sale yet. |
+| Automatic charge for extra usage | Coming soon | Usage above your plan is not charged automatically today. See [Plans and payment](/billing). |
 | Original-file download | Coming soon | The original stays with us; there is no download button yet. |
 
 > The website uses this same legend. If a page and this table disagree, this
