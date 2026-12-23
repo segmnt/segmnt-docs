@@ -10,7 +10,7 @@ developer and no code. **Part 2** is for the developer who connects your
 product through the API.
 
 Read Part 1 in order. It ends with a video playing on your website and proof
-that a copied link plays nowhere else.
+that a copied link to a protected video plays nowhere else.
 
 > **Status words.** Each feature here is marked **Available**, **Beta** or
 > **Coming soon**. See [Feature status](/status) for what each word means. Do not
@@ -146,7 +146,7 @@ Full detail, including the JavaScript embed and the player error codes, is in
 ## 7. Get the token (and keep it working)
 
 A playback token is a short, signed pass for one video on one domain. It is why
-a copied link plays nowhere else.
+a copied link to a protected video plays nowhere else.
 
 - For your first test, follow the [Quickstart](/quickstart): it creates a token
   with one call and embeds the video end to end.
