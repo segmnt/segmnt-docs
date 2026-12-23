@@ -220,7 +220,7 @@ Checked on 24 Oct 2026:
   same `/e/{videoId}` URL shape, `allow` list, `referrerpolicy` and responsive
   wrapper.
 - `GET https://cdn.segmnt.cloud/segmnt-player.js` → `200`.
-- `GET /e/{videoId}` with no token → `403` `token_missing`, so an app with a
+- `GET /e/{videoId}` for a protected video with no token → `403` `token_missing`, so an app with a
   broken token fetch shows the player's error message, not a blank box.
 - The token response fields (`token`, `expiresAt`, `embedUrl`, `playlistUrl`)
   match [Playback tokens](/playback-tokens) and the OpenAPI spec.

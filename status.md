@@ -22,7 +22,8 @@ A page with no label is **Available**.
 | --- | --- | --- |
 | Automatic encode at upload (HLS: 360p, 720p, 1080p) | Available | A free plan plays up to 720p. |
 | Signed playback tokens | Available | Your server creates one token per video and domain. |
-| Domain-locked playback | Available | A copied link returns `403` on another domain. |
+| Domain-locked playback | Available | For protected videos (the default), a copied link returns `403` on another domain. |
+| Public or protected video | Available | Set per video. A public video plays with no token, on any site. See [Protected and public videos](/playback-protection#protected-and-public-videos). |
 | Embed codes (iframe and JavaScript) | Available | See [Embed a video on any website](/embed-a-video). |
 | Thumbnails and review frames | Available | A thumbnail at 2 seconds, and one review frame every 10 seconds. |
 | Video events (webhooks) | Available | `video.ready`, `video.failed`, `video.held` and `video.removed`. Register your own HTTPS receiver and upload a short video to try them. See [Webhooks](/webhooks). |

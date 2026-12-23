@@ -48,8 +48,8 @@ In the dashboard: **Projects** → **New project**, then give it a name.
 
 ## 3. Verify your domain
 
-Playback is locked to your domain. A video plays only on a host you have proved
-you control.
+Playback is locked to your domain by default. A protected video plays only on a
+host you have proved you control.
 
 1. Open the project, then **Domains**, then **Add domain**.
 2. Enter the exact host, for example `courses.example.com`. A subdomain is its
@@ -199,7 +199,7 @@ stored hours. See [Usage and plan limits](/usage-and-limits) for the full rules.
 
 This part is for the developer at an agency, an edtech company or a course
 platform. It takes you from one embedded video to a live integration: your
-videos are encoded, they play only on your own domain, and your server knows
+videos are encoded, protected videos play only on your own domain, and your server knows
 when each video is ready.
 
 ## Pick the right API key

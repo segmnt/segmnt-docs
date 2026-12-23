@@ -1481,9 +1481,11 @@ paths:
       operationId: updateVideo
       summary: Update a video
       description: |
-        Rename a video by sending a new `title` (1 to 200 characters). Leading
-        and trailing spaces are trimmed. A rename does not touch the file,
-        encoding or playback.
+        Rename a video, change its playback access, or both. Send at least one
+        of `title` (1 to 200 characters; leading and trailing spaces are
+        trimmed) or `accessMode`. A `public` video plays with no token on any
+        site. A `protected` video (the default) needs a signed, video-specific
+        token.
       requestBody:
         required: true
         content:
@@ -1494,6 +1496,8 @@ paths:
               properties:
                 title:
                   $ref: '#/components/schemas/VideoTitle'
+                accessMode:
+                  $ref: '#/components/schemas/VideoAccessMode'
       responses:
         '200':
           description: Video updated.
@@ -1509,7 +1513,7 @@ paths:
           $ref: '#/components/responses/NotFound'
       x-mint:
         metadata:
-          description: Rename a video by sending a new title (1 to 200 characters). Playback is not changed.
+          description: Rename a video, or make it public or protected.
     delete:
       tags:
         - Videos
@@ -3729,6 +3733,20 @@ components:
         - 720p
         - 1080p
       description: The quality is never above the source video.
+    VideoAccessMode:
+      type: string
+      enum:
+        - protected
+        - public
+      default: protected
+      description: |
+        How the video can play:
+        - `protected` (default): the player needs a signed, video-specific token
+          from `POST .../playback-tokens`. A token for one video never plays
+          another video.
+        - `public`: no token is needed. Any site may embed it, and the media is
+          served from our CDN with the same moderation and plan-limit checks.
+          Use it only for content that is really meant to be public.
     Video:
       type: object
       required:
@@ -3736,6 +3754,7 @@ components:
         - projectId
         - title
         - status
+        - accessMode
         - durationSeconds
         - qualities
         - sizeBytes
@@ -3754,6 +3773,8 @@ components:
           $ref: '#/components/schemas/VideoTitle'
         status:
           $ref: '#/components/schemas/VideoStatus'
+        accessMode:
+          $ref: '#/components/schemas/VideoAccessMode'
         durationSeconds:
           type:
             - number

@@ -4,12 +4,14 @@ description: Playback tokens and verified domains, and why a copied link does no
 icon: "shield"
 ---
 
-Every segmnt playback link is **signed** and **locked to one verified domain**.
-This page explains the two parts and what happens when someone copies a link.
+By default, a segmnt playback link is **signed** and **locked to one verified
+domain**. This page explains the two parts and what happens when someone copies a
+link.
 
 ## The short version
 
-- A video plays only with a **playback token**.
+- A video is **protected** by default: it plays only with a **playback token**.
+  You can make one video [public](#protected-and-public-videos).
 - Your **server** creates the token with your **API key**.
 - The token names **one video**, **one verified domain** and an **expiry**.
 - The CDN checks the token and the domain on **every** request.
@@ -18,27 +20,25 @@ This page explains the two parts and what happens when someone copies a link.
 
 ## Protected and public videos
 
-> **Status: Coming soon.** Today every video is **protected**. The per-video
-> **public** access mode is designed but not released yet, so the setting below
-> does not work on a live account. See [Feature status](/status).
+Each video has an access mode. You set it per video.
 
-Every video is **protected** today. The video plays only with a signed,
-video-specific token on your verified domains. Nothing changes for your existing
-videos.
+- **Protected** (default): the video plays only with a signed, video-specific
+  token on your verified domains. The rest of this page is about protected
+  videos.
+- **Public**: the video plays **with no token**, on any site that embeds it, not
+  only on your verified domains.
 
-When the public access mode ships, a video will also be able to be **public**: an
-opt-in you turn on per video, in the video page of the dashboard ("Playback
-access") or with
+Change the mode on the video page of the dashboard (**Playback access**), or with
 `PATCH /v1/projects/{projectId}/videos/{videoId}` and
-`{"accessMode":"public"}`. A public video will play **with no token**, on any site
-that embeds it — not only your verified domains.
+`{"accessMode":"public"}`. See
+[Manage your videos](/manage-videos#make-a-video-public-or-protected).
 
-A public video will still go through us: it is served from our CDN, never from a
-raw storage URL, and it keeps the plan-limit checks.
+A public video is still served from our CDN, never from a raw storage URL. Its
+watch time counts toward your plan, and the plan limits still apply.
 
 **Risk:** once a video is public, anyone who has the link can share and embed it.
 Make a video public only when that is what you want. You can switch it back to
-**Protected** at any time.
+**Protected** at any time. The change takes about a minute to reach playback.
 
 ## Part 1: Playback tokens
 
@@ -150,7 +150,8 @@ behind your own sign-in.
   <img src="/images/diagrams/playback-checks.svg" alt="A playback request passes six checks in order: token present, signature valid for this video, not expired, network binding if on, origin matches the token domain, and the video is available. The first failed check returns 403 with an X-Segmnt-Error code." />
 </Frame>
 
-Each playback request goes through the same gate, in this order:
+Each playback request for a protected video goes through the same gate, in this
+order:
 
 1. **Token present?** Missing → `403 token_missing`.
 2. **Signature valid, and for this video?** No → `403 token_invalid`. The token
@@ -219,7 +220,7 @@ colour. The plan and branding travel inside the signed token.
 
 Checked on 15 Oct 2026:
 
-- `GET https://cdn.segmnt.cloud/e/{videoId}` with no token → `403` with
+- `GET https://cdn.segmnt.cloud/e/{videoId}` for a protected video with no token → `403` with
   `X-Segmnt-Error: token_missing`.
 - `GET https://cdn.segmnt.cloud/v/{videoId}/master.m3u8` with no token →
   `403`.

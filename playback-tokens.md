@@ -14,15 +14,13 @@ request.
 
 ## Public videos need no token
 
-> **Status: Coming soon.** The per-video **public** access mode is not released
-> yet, so every video needs a token today. This section describes how it will
-> work. See [Feature status](/status).
-
-When the mode ships, a video whose access mode is **Public** will play with no
-token, so you will **not** call this endpoint for it. Build the embed URL with no
-`?token=...`: `https://cdn.segmnt.cloud/e/{videoId}`. See
+A video whose access mode is **Public** plays with no token, so you do **not**
+call this endpoint for it. Use the embed URL with no `?token=...`:
+`https://cdn.segmnt.cloud/e/{videoId}`. See
 [Protected and public videos](/playback-protection#protected-and-public-videos).
-Protected is the default today; the rest of this page is about protected videos.
+
+Videos are **Protected** by default. The rest of this page is about protected
+videos.
 
 ## The call
 

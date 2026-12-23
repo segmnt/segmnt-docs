@@ -56,17 +56,18 @@ Notes:
   `404 not_found`.
 - Renaming bumps `updatedAt`.
 
-## Make a video public or protected (Coming soon)
+## Make a video public or protected
 
-> **Status: Coming soon.** The per-video **public** access mode is not released
-> yet. Today every video is **protected**, and the `accessMode` field below does
-> not work on a live account. This section describes how it will work. See
-> [Feature status](/status).
+Choose who can play one video. It takes about a minute.
 
-Every video is **protected** today: it plays only with a signed, video-specific
-token on your verified domains. When the mode ships, you will be able to switch
-one video to **public** so it plays with no token on any site. See
-[Protected and public videos](/playback-protection#protected-and-public-videos).
+Every video has an access mode:
+
+- **Protected** (default): the video plays only with a signed, video-specific
+  token on your verified domains.
+- **Public**: the video plays with no token, on any site.
+
+Change it on the video page of the dashboard, under **Playback access**, or with
+the API:
 
 `PATCH /v1/projects/{projectId}/videos/{videoId}`
 
@@ -74,7 +75,7 @@ Body:
 
 | Field | Required | Notes |
 | --- | --- | --- |
-| `accessMode` | No | Coming soon. `protected` (default) or `public`. |
+| `accessMode` | No | `protected` (default) or `public`. Send `accessMode`, `title` or both. |
 
 ```bash
 curl -X PATCH "$BASE/v1/projects/$PROJECT_ID/videos/$VIDEO_ID" \
@@ -85,11 +86,14 @@ curl -X PATCH "$BASE/v1/projects/$PROJECT_ID/videos/$VIDEO_ID" \
 
 Answer (`200`): the full `Video`, with the new `accessMode`.
 
-- `protected` needs a signed, video-specific token. A token for one video never
-  plays another. Public will play with no token — anyone with the link can share
-  and embed it. You will be able to switch back to `protected` at any time.
+- Anyone who has the link to a public video can share and embed it. Make a video
+  public only when that is what you want.
+- You can switch back to `protected` at any time. The change takes about a
+  minute to reach playback.
 - A missing body, an empty body, or a value that is not `protected` or `public`
   is `400 invalid_request`. Nothing changes.
+
+See [Protected and public videos](/playback-protection#protected-and-public-videos).
 
 ## Delete a video
 

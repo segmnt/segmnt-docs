@@ -25,8 +25,9 @@ link returns `403` on another domain.
 **Origin** — the scheme and host a browser page was served from, for example
 `https://courses.example.com`. The CDN compares it with the token's domain.
 
-**Access mode** — a per-video setting. **Coming soon**: `protected` (needs a
-token; the default today) or `public` (plays with no token; not released yet).
+**Access mode** — a per-video setting. **Protected** (the default) needs a
+signed token. **Public** plays with no token, on any site. See
+[Protected and public videos](/playback-protection#protected-and-public-videos).
 
 ## Video
 

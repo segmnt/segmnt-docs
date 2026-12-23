@@ -190,7 +190,7 @@ Checked on 17 Oct 2026:
 
 Checked on 15 Oct 2026:
 
-- `GET https://cdn.segmnt.cloud/e/{videoId}` with no token → `403` with
+- `GET https://cdn.segmnt.cloud/e/{videoId}` for a protected video with no token → `403` with
   `X-Segmnt-Error: token_missing`.
 - `GET https://cdn.segmnt.cloud/segmnt-player.js` → `200` (the player
   script is live).

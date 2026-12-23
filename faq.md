@@ -67,8 +67,8 @@ See [Usage and plan limits](/usage-and-limits).
 
 ### Do public videos need a token?
 
-Not yet. The per-video public mode is **Coming soon**, so every video needs a
-playback token today. See
+No. A **public** video plays with no token, on any site. A **protected** video
+(the default) needs a signed token. See
 [Playback tokens → Public videos need no token](/playback-tokens#public-videos-need-no-token).
 
 ## Sign-in and sessions
@@ -131,8 +131,10 @@ your new-upload limit for the month. See
 
 ### How are videos protected from being shared?
 
-Each playback uses a signed token, and the video can be locked to your verified
-domain. A copied link answers `403` on another domain. See
+Videos are **protected** by default. Each playback of a protected video uses a
+signed token locked to your verified domain, so a copied link answers `403` on
+another domain. A video you make **public** can be shared and embedded on any
+site. See
 [How playback protection works](/playback-protection).
 
 ### What about prices and payment?

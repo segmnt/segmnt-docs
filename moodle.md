@@ -178,7 +178,7 @@ Checked on 24 Oct 2026:
   `/e/{videoId}?token=…`, the `allow` list, `referrerpolicy="origin"` and the
   responsive wrapper.
 - `GET https://cdn.segmnt.cloud/segmnt-player.js` → `200`; `GET /e/{videoId}`
-  with no token → `403` `token_missing`.
+  with no token → `403` `token_missing` for a protected video.
 - The filter's HTTP call is the same playback-tokens request as the cURL
   example, which the API tests cover.
 - **Unverified:** the filter class itself has not run on a Moodle install yet —

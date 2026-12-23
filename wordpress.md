@@ -258,7 +258,7 @@ Checked on 15 Oct 2026:
 - The **segmnt video** plugin v1 was verified on a real WordPress site, in
   English and Arabic (RTL), including the "the key never leaves the server"
   and "revoke the key" checks.
-- The embed host serves the player: `GET /e/{videoId}` with no token → `403`
+- The embed host serves the player: `GET /e/{videoId}` for a protected video with no token → `403`
   `token_missing`; `GET /segmnt-player.js` → `200`.
 - The playback-tokens route is live: with no key it answers `401 unauthorized`.
 - The plugin shortcode mints through the same route as the cURL example, which

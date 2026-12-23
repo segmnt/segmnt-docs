@@ -73,7 +73,7 @@ If you get `401`, the key is wrong. Copy it again. See
 
 ### Verify the domain
 
-Playback works only on a domain that you verify. Add the exact host that will
+A new video is protected: it plays only on a domain that you verify. Add the exact host that will
 show the player.
 
 1. Open the project. Click **Domains**, then **Add domain**.
