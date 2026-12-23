@@ -17,10 +17,12 @@ second call for the same video answers `404`. See
 
 ### Can I upload from a browser on my own domain?
 
-Partly. The file part `PUT` works from your own domain, and the `ETag` header is
-readable. The `create` and `complete` calls are API calls, and today they allow
-our dashboard origin only. So keep your API key on your server and make those
-two calls there. See [Direct upload → Browser](/direct-upload#browser).
+Yes, with a **browser upload token**. Your server creates the token with your
+API key and sends it to the browser. The browser then calls `create` and
+`complete` with the token, from the verified domain the token names, and `PUT`s
+the file parts straight to storage. Keep your API key on your server: it does not
+work from a browser on your own domain. See
+[Direct upload → Browser](/direct-upload#browser).
 
 ### Do abandoned or deleted uploads count against the monthly new-upload limit?
 

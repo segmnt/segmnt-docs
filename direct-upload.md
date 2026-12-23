@@ -526,7 +526,7 @@ Answer (`201`):
 
 ```json
 {
-  "token": "utk_...",
+  "token": "ut1...",
   "expiresAt": "2026-10-19T13:00:00.000Z",
   "projectId": "prj_...",
   "domain": "courses.example.com",

@@ -7,8 +7,9 @@ icon: "house"
 
 segmnt is video infrastructure. Upload through one API and we encode, store, secure and stream it, locked to your domain. Use it for a course platform — or any product that needs video.
 
-Your viewers watch on **your** site, from **your** domain. Playback links are
-signed by default, so a copied link does not work anywhere else.
+Your viewers watch on **your** site, from **your** domain. Videos are protected
+by default: the playback link is signed, so a copied link to a protected video
+does not work on another site.
 
 This site is for developers who build with segmnt — agencies, and teams building
 a course platform or any product that needs video. These guides are in
