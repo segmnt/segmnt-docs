@@ -159,7 +159,7 @@ Notes:
 | Limit | Free | Pilot (30 days) | Paid |
 | --- | --- | --- | --- |
 | Stored hours | 2 h | 10 h | Per plan |
-| New uploads | 2 h per month | 10 h in total | Per plan |
+| New uploads | 2 h per month | 10 h in total | Per plan, then [pay as you go up to 3 times](#5-what-happens-at-a-limit) |
 | Watched minutes | 2,000 per month | 20,000 | Per plan |
 | Verified domains | 1 | 3 | Per plan |
 | Projects | 1 | 3 | Per plan |
@@ -226,12 +226,21 @@ The video waits in the shared queue as `processing`. For the full pattern, see
 
 What stops depends on the plan:
 
-- **Free, Starter and Pilot:** uploads stop at the limit, and playback stops at
-  the watched-minutes limit. Starter's wall is watch time.
-- **Pro and Agency:** uploads stop at the limit. Playback never stops: past the
-  included minutes, extra watch time is recorded at 5 SAR per 1,000 watched
-  minutes. The automatic charge for it is **Coming soon**. No "call sales" wall
-  and no sudden stop.
+| Plan | New uploads | Stored hours | Playback |
+| --- | --- | --- | --- |
+| Free and Pilot | Stop at the included hours | Stop at the plan limit | Stops at the watched-minutes limit |
+| Starter | Continue past the included hours as pay as you go. Stop at 3 times those hours | Stop at the plan limit | Stops at the watched-minutes limit |
+| Pro and Agency | Continue past the included hours as pay as you go. Stop at 3 times those hours | Stop at the plan limit | Does not stop at the watched-minutes limit |
+
+- **Upload hours on paid plans:** for example, Starter includes 5 upload hours a
+  month, so uploads stop at 15 hours. The API then answers
+  `403 plan_limit_reached` with `limit` = `monthly_uploads_cap`. To go higher,
+  contact support.
+- **Stored hours** are a hard limit on every plan. Pay as you go does not raise
+  it.
+- **Watch time on Pro and Agency:** past the included minutes, extra watch time
+  is recorded at 5 SAR per 1,000 watched minutes.
+- The automatic charge for pay as you go is **Coming soon**.
 
 For Free, Starter and Pilot playback we stop issuing **new** playback links. A
 link that was already issued keeps working until it expires (4 hours by
@@ -241,7 +250,7 @@ stops.
 `GET /v1/billing/plan` returns the extra watched minutes in
 `usage.overageMinutes`. This number is **always `0` for Free, Starter and
 Pilot**: those plans stop playback at the watched-minutes limit, so they are
-never billed for overage. The pay-as-you-go amount applies only to **Pro and
+never billed for watch-time overage. This amount applies only to **Pro and
 Agency**, where you can see it here. The overage is counted per **started
 minute** past the limit, from the raw watched seconds. It is recorded now. The
 automatic charge for it is **Coming soon**.
@@ -276,6 +285,12 @@ The plan, limits and `remaining` fields on `GET /v1/projects/{projectId}/usage`
 were added in v0.19.0 (23 Oct 2026). Our API unit tests cover them, including
 that `remaining` is `null` when a limit does not exist and `0` when the account
 is at or past a limit.
+
+Checked against the code for release v0.27.8, 23 Dec 2026:
+
+- Starter, Pro and Agency can upload past the included upload hours, up to 3
+  times those hours. Free and Pilot stop at the included hours. Stored hours stop
+  at the plan limit on every plan.
 
 Checked against the code for release v0.21.0, 28 Nov 2026:
 

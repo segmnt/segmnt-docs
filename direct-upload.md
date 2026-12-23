@@ -289,7 +289,7 @@ Errors use `application/problem+json`. Use the `code` field in your code, not th
 | create | 400 | `invalid_request` | Missing or wrong field, or file type not supported | Fix the request. Do not retry. |
 | any | 401 | `unauthorized` | Missing, wrong or revoked key | Check the key. |
 | any | 405 | `method_not_allowed` | Wrong method for the URL | Check the URL and the HTTP method. |
-| create | 403 | `plan_limit_reached` | File is larger than your plan allows, or you are over your stored-hours or new-upload limit | Use a smaller file, delete a video, or change plan. |
+| create | 403 | `plan_limit_reached` | File is larger than your plan allows, or you are over your stored-hours or new-upload limit. Starter, Pro and Agency can pass the included upload hours, up to 3 times ([what happens at a limit](/usage-and-limits#5-what-happens-at-a-limit)) | Use a smaller file, delete a video, or change plan. |
 | create | 403 | `account_banned` | The account is blocked | Contact us if you think this is a mistake. |
 | any | 404 | `not_found` | Wrong project or upload ID, or the key is for another project | Check the IDs. |
 | complete | 400 | `invalid_request` | `parts` list is not valid | Fix the request. |
