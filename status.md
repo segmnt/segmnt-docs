@@ -37,6 +37,7 @@ A page with no label is **Available**.
 | Resume an interrupted upload | Available | If a connection drops, ask for the upload status, send only the missing parts, and complete without ETags. See [Direct upload](/direct-upload#resume-an-interrupted-upload). |
 | 1440p and 4K playback | Available | Pro and Agency, for videos up to 2 hours. Longer videos play up to 1080p. A video keeps the qualities of the plan it was uploaded under. See [Video quality](/how-it-works/video-quality). |
 | Paid plans and checkout | Available | Pay monthly for Starter, Pro or Agency with mada, Visa or Mastercard, in SAR. Change or cancel in the dashboard. See [Plans and payment](/billing). |
+| TypeScript SDK | Beta | Copy the source into your project; it is not on npm. See [Use the TypeScript SDK](/sdk). |
 | White-label player | Available | Your own logo and colours, on Pro and Agency. |
 
 ## What is coming soon

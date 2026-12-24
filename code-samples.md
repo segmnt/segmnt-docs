@@ -614,6 +614,7 @@ We have not run the `429` retry path against a live account.
 
 ## Next steps
 
+- [Use the TypeScript SDK](/sdk) (Beta): a typed client for these calls.
 - [Direct upload](/direct-upload): files over 100 MiB, with several parts.
 - [Create playback tokens on your server](/playback-tokens): when and how often to mint a token.
 - [Webhooks](/webhooks): the event list, retries and the delivery log.
