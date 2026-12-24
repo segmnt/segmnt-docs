@@ -231,7 +231,7 @@ answer has a `Retry-After` header. Wait that many seconds, then try again.
 | status | 429 | `rate_limited` | More than 30 status calls a minute for this upload | Wait `Retry-After` seconds. |
 | status | 503 | `storage_unavailable` | Video storage is temporarily unavailable | Wait a short time, then call the status again. |
 | complete | 400 | `invalid_parts` | A part is missing or stored at the wrong size, or the parts could not be joined | Follow the steps above for the `detail`, then complete again. |
-| complete | 429 | `rate_limited` or `encode_concurrency_limit` | Too many complete calls, or too many videos are processing for your plan. The upload stays open | Wait `Retry-After` seconds, then complete again. |
+| complete | 429 | `rate_limited` | Too many complete calls. The upload stays open | Wait `Retry-After` seconds, then complete again. |
 | complete | 503 | `storage_unavailable` | Video storage is temporarily unavailable. The upload is not lost | Wait a short time, then complete again. |
 
 ## Uploading many videos (bulk import)
@@ -322,8 +322,6 @@ Do not retry `400`, `401`, `403` and `404` from the API without a change.
 > These examples were run against the current release. The Node, Python and PHP
 > examples each
 > uploaded a 250 MiB file (3 parts) and the video reached `processing`.
-> The create, complete, cancel and error paths are also covered by our test
-> suite.
 
 ### Node.js (18+)
 

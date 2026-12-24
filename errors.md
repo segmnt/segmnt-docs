@@ -95,8 +95,8 @@ CDN are marked **CDN**.
 | 400 | `billing_mismatch` | The payment does not match the order. No plan change was made. | Do not pay again. Contact us. | No |
 | 401 | `unauthorized` | The session or API key is missing, wrong, expired or revoked. For a browser upload token: missing, wrong, forged or expired. | Send a valid key or session. For an upload token, mint a new one. | Only with a new credential |
 | 403 | `plan_limit_reached` | The account is over a plan limit: stored hours, new uploads, projects, verified domains, file size, the upload token's `maxSizeBytes`, or the watched minutes. **CDN:** the quality is above the plan, or the plan plays only in our own player and the request comes from another page. | API: delete something, wait for the period to end, or change plan. CDN: play a lower quality, or use the embed code. | No |
-| 403 | `forbidden` | **Coming soon:** your account role does not allow this action. | Ask an account owner or admin to do it. | No |
-| 403 | `banned` | The account or device is blocked from signing up or signing in. | Contact us if you think this is a mistake. | No |
+| 403 | `forbidden` | Your account role does not allow this action. | Ask an account owner or admin to do it. | No |
+| 403 | `banned` | The account or device is blocked from signing up or signing in. See [What a ban covers](#what-a-ban-covers). | Contact us if you think this is a mistake. | No |
 | 403 | `account_banned` | An API key was used on an account that is blocked. | Contact us if you think this is a mistake. | No |
 | 403 | `insufficient_scope` | A playback-only API key called a route it cannot use. A browser upload token can only create an upload, read its own upload's status, and complete it. | Use a full API key from your server, or use the right token for the route. | No |
 | 403 | `endpoint_limit_reached` | The project already has 5 webhook endpoints, the maximum. | Delete an endpoint, then add the new one. | No |
@@ -117,15 +117,15 @@ CDN are marked **CDN**.
 | 409 | `video_not_ready` | The video is not `ready` yet, or it is held for review. | Wait for `video.ready`. Do not retry in a loop. | After `video.ready` |
 | 409 | `upload_closed` | The upload was cancelled, expired, or already finished. | Start a new upload. | No |
 | 409 | `token_used` | The browser upload token was already used, or it expired. | Mint a new token. | No |
-| 409 | `payg_not_available` | **Coming soon:** Pay-As-You-Go for uploads is not on this plan. | Change the plan, or leave the upload setting off. | No |
-| 409 | `conflict` | We could not get a unique key prefix (a rare race). **Coming soon:** the member changed while you were working. | Send the request again. For a member change, reload the member and try again. | Key-prefix race: yes, once. Member change: after you reload |
+| 409 | `payg_not_available` | Pay-As-You-Go is not available on this plan. | Change the plan, or leave the setting off. | No |
+| 409 | `conflict` | We could not get a unique key prefix (a rare race). Or the member changed while you were working. | Send the request again. For a member change, reload the member and try again. | Key-prefix race: yes, once. Member change: after you reload |
 | 429 | `rate_limited` | You sent too many requests in one minute. See [Rate limits](#rate-limits). | Wait the number of seconds in `Retry-After`, then retry. | Yes, after `Retry-After` |
 | 429 | `too_many_open_uploads` | This project already has 10 uploads open. | Finish or cancel one upload, then try again. An expired upload frees its slot. | Not until an upload is finished, cancelled or expired. It has no `Retry-After` |
 | 500 | `internal_error` | We could not finish the request. | Try again later. | Yes, with backoff |
 | 502 | `provider_error` | The sign-in provider returned an error. | Try again later. | Yes, with backoff |
 | 502 | `billing_provider_error` | The payment provider did not answer. | Try again later. | Yes, with backoff |
 | 503 | `storage_unavailable` | Video storage is down for a moment. On create, retry the upload. On complete, retry the complete call. | Retry the same call with backoff. | Yes, with backoff |
-| 503 | `block_check_unavailable` | **CDN. Coming soon:** we could not finish the playback check. This is temporary and not a problem with your video or your plan. | Retry after the `Retry-After` seconds (5). | Yes, after `Retry-After` |
+| 503 | `block_check_unavailable` | **CDN:** we could not finish the playback check. This is temporary and not a problem with your video or your plan. | Retry after the `Retry-After` seconds (5). | Yes, after `Retry-After` |
 | 503 | `not_configured` | The feature is not turned on yet, such as sign-in or webhooks. | Nothing to fix on your side. Contact us if it stays. | No |
 | 503 | `billing_paused` | Online payment is paused for now. Nothing was charged. | Try again later. Contact us if it stays. | Later |
 | 503 | `billing_unavailable` | Online payment is not set up. | Ask us for a manual invoice. | No |
@@ -137,6 +137,18 @@ CDN are marked **CDN**.
 If a response has a status or `code` that is not in this table, do not guess.
 Retry `5xx` with backoff, and `429` after `Retry-After`. Stop on any other `4xx`
 status, and report the full response to us.
+
+## What a ban covers
+
+A ban on an account also covers:
+
+- the account's verified e-mail address,
+- its single sign-on (SSO) identity, such as Google or GitHub, and
+- the devices that the account linked.
+
+So a new account with the same e-mail, the same SSO identity or a linked device
+is blocked too. If you think a ban is a mistake,
+[contact us](mailto:support@segmnt.cloud).
 
 ## Rate limits
 

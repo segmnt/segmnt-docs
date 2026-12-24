@@ -141,9 +141,6 @@ Notes:
 
 ## Code examples
 
-> The rename, delete, retry-delete and error paths are covered by our test
-> suite.
-
 ### Node.js (18+)
 
 ```js

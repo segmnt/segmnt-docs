@@ -47,6 +47,7 @@ A page with no label is **Available**.
 | Automatic video review (frame check) | Coming soon | There is no automatic frame check on a live account yet. |
 | Free-plan review hold | Coming soon | A new free video is not held for review today. |
 | Automatic charge for extra usage | Coming soon | Usage above your plan is not charged automatically today. See [Plans and payment](/billing). |
+| Move originals to your bucket | Coming soon | Moving new original files to your own S3 or GCS bucket. It is for Pro and Agency. You cannot set up a bucket yet. |
 | Original-file download | Coming soon | The original stays with us; there is no download button yet. |
 
 > The website uses this same legend. If a page and this table disagree, this

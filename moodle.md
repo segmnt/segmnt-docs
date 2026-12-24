@@ -139,9 +139,7 @@ Notes on this sample:
 - **The domain comes from the server** (`wwwroot`), not from the page, so a
   page author cannot pick another domain.
 - The HTTP call is the same `POST .../playback-tokens` call shown in
-  [Create playback tokens on your server](/playback-tokens). That route, its
-  answer shape (`token`, `expiresAt`, `embedUrl`) and the key rules are
-  covered by the API tests.
+  [Create playback tokens on your server](/playback-tokens).
 
 > **Caching.** Moodle caches the output of text filters, and your host may
 > cache whole pages. A cached page serves an old token, and the video stops
@@ -170,20 +168,8 @@ hand-made token in section 2, renewed by an editor, can be enough to start.
 - [Create playback tokens on your server](/playback-tokens)
 - [Add segmnt to WordPress](/wordpress): the same two paths, on WordPress.
 
-## Tested against the current release
+## What we have not tested
 
-Checked on 24 Oct 2026:
-
-- The embed block is the same markup the dashboard's **Copy code** box builds:
-  `/e/{videoId}?token=…`, the `allow` list, `referrerpolicy="origin"` and the
-  responsive wrapper.
-- `GET https://cdn.segmnt.cloud/segmnt-player.js` → `200`; `GET /e/{videoId}`
-  with no token → `403` `token_missing` for a protected video.
-- The filter's HTTP call is the same playback-tokens request as the cURL
-  example, which the API tests cover.
-- **Unverified:** the filter class itself has not run on a Moodle install yet —
-  there is no Moodle site to test it on. The Moodle-specific parts
-  (plugin settings, the `moodle_text_filter` shape, filter output caching)
-  follow the Moodle filter plugin documentation. Verify section 1 and 2 on
-  your Moodle site before a live course, and treat section 3 as a starting
-  point, not a finished plugin.
+**Unverified:** we have not run the filter code in section 3 on a Moodle site.
+Check sections 1 and 2 on your Moodle site before a live course. Treat section 3
+as a starting point, not a finished plugin.

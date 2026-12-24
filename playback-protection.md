@@ -206,7 +206,8 @@ sign-in.
 
 On the **Free** and **Starter** plans the player shows our logo. On **Pro** and
 **Agency** you can white-label it: hide our logo and use your own logo and
-colour. The plan and branding travel inside the signed token.
+colour. Our logo shows until you hide it. The plan and branding travel inside
+the signed token.
 
 ## Where to go next
 

@@ -197,30 +197,10 @@ The embed is browser-only, so:
 - [Create playback tokens on your server](/playback-tokens)
 - [How playback protection works](/playback-protection)
 
-## Tested against the current release
+## Language and title
 
-Checked on 17 Dec 2026:
-
-- Both components from this page were run in a DOM test harness (React 18,
-  StrictMode on) against a fresh build of the player script. Path 1 renders the
-  iframe at `/e/{videoId}?token=...` with the `allow` list, `referrerpolicy` and
-  responsive wrapper. In Path 2, `SegmntPlayer.embed(target, { videoId,
-  token })` puts one iframe in the target, the cleanup removes it on unmount,
-  and a StrictMode double-mount leaves one player.
 - The iframe URL that `embed()` builds has no `lang` parameter. Its `title` is
-  `فيديو segmnt` by default, `segmnt video` with `locale: "en"`, and the `title`
+  `فيديو segmnt` by default and `segmnt video` with `locale: "en"`. The `title`
   option replaces both.
-- The embed page honours `?lang`: `?lang=en-US` sets `lang="en-US"` and
-  `dir="ltr"`, and the error message shows in English with `?lang=en` and in
-  Arabic with `?lang=ar`. Our tests cover this.
-
-Checked on 24 Oct 2026:
-
-- The JSX iframe path renders the same markup as the dashboard's iframe embed:
-  same `/e/{videoId}` URL shape, `allow` list, `referrerpolicy` and responsive
-  wrapper.
-- `GET https://cdn.segmnt.cloud/segmnt-player.js` → `200`.
-- `GET /e/{videoId}` for a protected video with no token → `403` `token_missing`, so an app with a
-  broken token fetch shows the player's error message, not a blank box.
-- The token response fields (`token`, `expiresAt`, `embedUrl`, `playlistUrl`)
-  match [Playback tokens](/playback-tokens) and the OpenAPI spec.
+- The embed page reads `?lang`. Use `?lang=en` for English and `?lang=ar` for
+  Arabic.

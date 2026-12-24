@@ -610,11 +610,7 @@ Run the completes one after another, as here, or a few in parallel. Either way,
 each loop only retries its own upload. Wait for each `video.ready` webhook
 before you embed the video.
 
-Verification (release v0.21.0 code): the API test "complete never refuses: with
-the pool full the video is accepted as queued" covers the `202` answer, and "a
-queued video is listed as processing" covers the status. The retry loop above
-was run against a scripted 429-then-202 sequence. It has not been run against a
-live account, so the `429` path is unverified against a live key.
+We have not run the `429` retry path against a live account.
 
 ## Next steps
 
