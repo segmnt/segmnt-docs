@@ -8,7 +8,7 @@ The segmnt API is a REST API. Every request and answer is JSON.
 
 **Base URL:** `https://api.segmnt.cloud`
 
-This reference covers **54 public endpoints across 43 paths**, plus 4 webhook
+This reference covers **75 public endpoints across 57 paths**, plus 4 webhook
 events. Every endpoint below links to its reference page, with its request and
 response shapes.
 
@@ -154,6 +154,27 @@ For the events we send, the payload, and how to check `Segmnt-Signature`, see
 | `POST` | [`/v1/billing/checkout`](/api-reference/billing/start-a-checkout) | Start a checkout |
 | `GET` | [`/v1/billing/whitelist`](/api-reference/billing/list-the-accounts-paid-plan-whitelist-entries) | List the account's paid-plan whitelist entries |
 | `POST` | [`/v1/billing/whitelist`](/api-reference/billing/join-the-paid-plan-whitelist) | Join the paid-plan whitelist |
+| `GET` | [`/v1/account/billing/pay-as-you-go`](/api-reference/billing/get-the-accounts-pay-as-you-go-switch) | Get the account's Pay-As-You-Go switch |
+| `PATCH` | [`/v1/account/billing/pay-as-you-go`](/api-reference/billing/turn-pay-as-you-go-on-or-off) | Turn Pay-As-You-Go on or off |
+| `GET` | [`/v1/account/billing/pay-as-you-go/upload`](/api-reference/billing/get-the-upload-meters-pay-as-you-go-switch) | Get the upload meter's Pay-As-You-Go switch |
+| `PATCH` | [`/v1/account/billing/pay-as-you-go/upload`](/api-reference/billing/turn-the-upload-meters-pay-as-you-go-on-or-off) | Turn the upload meter's Pay-As-You-Go on or off |
+| `GET` | [`/v1/account/billing/pay-as-you-go/processing`](/api-reference/billing/get-the-processing-meters-pay-as-you-go-switch) | Get the processing meter's Pay-As-You-Go switch |
+| `PATCH` | [`/v1/account/billing/pay-as-you-go/processing`](/api-reference/billing/turn-the-processing-meters-pay-as-you-go-on-or-off) | Turn the processing meter's Pay-As-You-Go on or off |
+| `GET` | [`/v1/usage/breakdown`](/api-reference/billing/explain-what-consumed-one-meter-by-project-video-and-operation) | Explain what consumed one meter, by project, video and operation |
+| `GET` | [`/v1/account/billing/pay-as-you-go/watching`](/api-reference/billing/get-the-watch-time-pay-as-you-go-switch) | Get the watch-time Pay-As-You-Go switch |
+| `PATCH` | [`/v1/account/billing/pay-as-you-go/watching`](/api-reference/billing/turn-watch-time-pay-as-you-go-on-or-off) | Turn watch-time Pay-As-You-Go on or off |
+| `GET` | [`/v1/public/prices`](/api-reference/billing/plan-prices-in-the-visitors-currency-public) | Plan prices in the visitor's currency (public) |
+| `POST` | [`/v1/billing/checkout/verify`](/api-reference/billing/verify-a-hosted-checkout-return) | Verify a hosted checkout return |
+| `GET` | [`/v1/billing/subscription`](/api-reference/billing/read-the-subscription-state) | Read the subscription state |
+| `POST` | [`/v1/billing/subscription/cancel`](/api-reference/billing/cancel-the-subscription-at-the-period-end) | Cancel the subscription at the period end |
+| `POST` | [`/v1/billing/subscription/resume`](/api-reference/billing/undo-a-pending-cancellation) | Undo a pending cancellation |
+| `POST` | [`/v1/billing/subscription/change`](/api-reference/billing/schedule-a-plan-change-for-the-period-end) | Schedule a plan change for the period end |
+| `DELETE` | [`/v1/billing/subscription/change`](/api-reference/billing/revert-the-scheduled-plan-change) | Revert the scheduled plan change |
+| `POST` | [`/v1/billing/portal`](/api-reference/billing/open-the-customer-portal) | Open the customer portal |
+| `GET` | [`/v1/projects/{projectId}/original-destination`](/api-reference/original-move/get-the-projects-original-move-destination) | Get the project's original-move destination (**Coming soon**) |
+| `PUT` | [`/v1/projects/{projectId}/original-destination`](/api-reference/original-move/save-or-replace-the-projects-original-move-destination) | Save or replace the project's original-move destination (**Coming soon**) |
+| `DELETE` | [`/v1/projects/{projectId}/original-destination`](/api-reference/original-move/disconnect-the-projects-original-move-destination) | Disconnect the project's original-move destination (**Coming soon**) |
+| `POST` | [`/v1/projects/{projectId}/original-destination/test`](/api-reference/original-move/re-run-the-connection-checks-on-the-saved-destination) | Re-run the connection checks on the saved destination (**Coming soon**) |
 
 ### Webhook events
 

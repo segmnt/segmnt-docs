@@ -60,9 +60,7 @@ tags:
     description: Stored and watched time.
   - name: Original move
     description: |
-      Moving each new original upload to the customer's own Amazon S3 or Google
-      Cloud Storage bucket (Pro and Agency). The HLS renditions, playlists,
-      thumbnails and playback are unchanged. Included in the plan; no add-on.
+      **Coming soon.** You cannot set up a bucket yet.
   - name: Billing
     description: Plans, checkout and the paid-plan whitelist.
   - name: System
@@ -2144,6 +2142,130 @@ paths:
           description: Get the account's current plan, its limits and its usage.
       description: |
         Get the account's current plan, its limits and its usage.
+  /v1/account/billing/pay-as-you-go:
+    get:
+      tags:
+        - Billing
+      operationId: getPayAsYouGo
+      summary: Get the account's Pay-As-You-Go switch
+      description: |
+        Whether the account may go past its included watch minutes and
+        processing hours (Pay-As-You-Go). `enabled` is true when at least one
+        meter (watching, processing, upload) allows overage, and false when the
+        plan does not support it. `cap` is what the account is actually allowed
+        today.
+        The watch fields (`included.watchedMinutesPerPeriod` and
+        `cap.watchedMinutesPerPeriod`) come from the watching meter, so they
+        match what playback enforces. Use
+        `/v1/account/billing/pay-as-you-go/watching` to read or change that
+        meter on its own.
+      security:
+        - session: []
+      responses:
+        '200':
+          description: Current setting.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayAsYouGoSetting'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      tags:
+        - Billing
+      operationId: updatePayAsYouGo
+      summary: Turn Pay-As-You-Go on or off
+      description: |
+        Sets all three meters (watching, processing, upload) at once. `false`
+        is a hard stop at the included limit with a clear `plan_limit_reached`
+        error. `true` allows usage past the included amount on each meter that
+        your plan supports, up to that meter's cap. Every change is logged.
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - enabled
+              properties:
+                enabled:
+                  type: boolean
+      responses:
+        '200':
+          description: New setting.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayAsYouGoSetting'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/account/billing/pay-as-you-go/upload:
+    get:
+      tags:
+        - Billing
+      operationId: getUploadPayAsYouGo
+      summary: Get the upload meter's Pay-As-You-Go switch
+      description: |
+        The upload allowance has its own switch, separate from watching and
+        processing. `enabled` is false when the plan does not support upload
+        overage. `cap` is what the account is actually allowed today: the
+        included hours when off, the 3x safety cap when on.
+      security:
+        - session: []
+      responses:
+        '200':
+          description: Current setting.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayAsYouGoUploadSetting'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      tags:
+        - Billing
+      operationId: updateUploadPayAsYouGo
+      summary: Turn the upload meter's Pay-As-You-Go on or off
+      description: |
+        `false` is a hard stop at the plan's included upload hours with a clear
+        `plan_limit_reached` error. `true` allows overage up to 3 times the
+        included upload hours. Only the upload meter changes; watching and
+        processing are untouched. Every change is audit-logged.
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - enabled
+              properties:
+                enabled:
+                  type: boolean
+      responses:
+        '200':
+          description: New setting.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayAsYouGoUploadSetting'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /v1/usage/summary:
     get:
       tags:
@@ -2176,6 +2298,180 @@ paths:
       x-mint:
         metadata:
           description: 'Read the account''s plan limits and usage, plus the last three closed months. Read-only: it returns usage and limits, not prices.'
+  /v1/account/billing/pay-as-you-go/processing:
+    get:
+      tags:
+        - Billing
+      operationId: getProcessingPayAsYouGo
+      summary: Get the processing meter's Pay-As-You-Go switch
+      description: |
+        Encoding has its own switch, separate from watching and upload.
+        `enabled` is false when the plan does not support processing overage.
+        `cap` is what the encoder is actually allowed today: the included
+        encoded seconds when off, the 3x safety cap when on.
+      security:
+        - session: []
+      responses:
+        '200':
+          description: Current setting.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayAsYouGoProcessingSetting'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      tags:
+        - Billing
+      operationId: updateProcessingPayAsYouGo
+      summary: Turn the processing meter's Pay-As-You-Go on or off
+      description: |
+        `false` is a hard stop at the plan's included encoded seconds with a
+        clear `plan_limit_reached` error. `true` allows overage up to 3 times
+        the included encoded seconds. Only the processing meter changes;
+        watching and upload are untouched. Every change is audit-logged.
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - enabled
+              properties:
+                enabled:
+                  type: boolean
+      responses:
+        '200':
+          description: New setting.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayAsYouGoProcessingSetting'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/usage/breakdown:
+    get:
+      tags:
+        - Billing
+      operationId: getUsageBreakdown
+      summary: Explain what consumed one meter, by project, video and operation
+      description: |
+        Read-only. The same total `GET /v1/usage/summary` reports for that meter,
+        split three ways so a customer can see what used it.
+
+        `byProject` and `byVideo` list the top 10 by quantity, largest first.
+        Everything past the top 10 is summed into `other` instead of being
+        dropped, so `byProject` shares plus `other.projectShare` add up to 100%.
+        `other.videoQuantity` is the same remainder for videos, which carry no
+        share.
+
+        `byOperation` names the operation that recorded the usage: `upload`,
+        `processing`, `storage` or `playback`. Each meter comes from one place
+        (the video rows, the upload ledger or the playback ledger), so a meter
+        has exactly one operation and a `100` share.
+
+        A month with no data returns `200` with `total: 0` and empty arrays, not
+        an error. Unknown `meter` or a `month` that is not `YYYY-MM` returns
+        `400`. `month` defaults to the current UTC month.
+      security:
+        - session: []
+      parameters:
+        - name: meter
+          in: query
+          required: true
+          description: The meter to explain.
+          schema:
+            type: string
+            enum:
+              - upload_hours
+              - processed_hours
+              - stored_hours
+              - watched_minutes
+        - name: month
+          in: query
+          required: false
+          description: The UTC month, `YYYY-MM`. Defaults to the current month.
+          schema:
+            type: string
+            pattern: ^\d{4}-(0[1-9]|1[0-2])$
+      responses:
+        '200':
+          description: The breakdown for that meter and month.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsageBreakdown'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/account/billing/pay-as-you-go/watching:
+    get:
+      tags:
+        - Billing
+      operationId: getWatchingPayAsYouGo
+      summary: Get the watch-time Pay-As-You-Go switch
+      description: |
+        The watching meter's own switch, independent of processing and upload.
+        `enabled` is false when the plan has no watch-time Pay-As-You-Go (Free,
+        Starter and Pilot). `cap` is where playback stops: the included watch
+        minutes when off, the meter's own safety cap when on (null = no cap).
+      security:
+        - session: []
+      responses:
+        '200':
+          description: Current state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchingPayAsYouGoSetting'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      tags:
+        - Billing
+      operationId: updateWatchingPayAsYouGo
+      summary: Turn watch-time Pay-As-You-Go on or off
+      description: |
+        Changes only the watching meter; processing and upload are untouched.
+        `false` is a hard stop at the included watch minutes with a clear
+        `plan_limit_reached` error. `true` allows overage up to that meter's own
+        safety cap (never a shared 3x). Every change is audit-logged.
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - enabled
+              properties:
+                enabled:
+                  type: boolean
+      responses:
+        '200':
+          description: New state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchingPayAsYouGoSetting'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /v1/public/prices:
     get:
       tags:
@@ -4344,6 +4640,279 @@ components:
                 - year
         limits:
           $ref: '#/components/schemas/PlanLimits'
+    PayAsYouGoSetting:
+      type: object
+      required:
+        - enabled
+        - supported
+        - plan
+        - included
+        - cap
+      properties:
+        enabled:
+          type: boolean
+          description: |
+            True when at least one meter (watching, processing, upload) is on.
+            False means every meter stops at its included limit.
+        supported:
+          type: boolean
+          description: False when the plan has no Pay-As-You-Go (Free and Pilot).
+        plan:
+          type: object
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        included:
+          type: object
+          required:
+            - uploadSecondsPerPeriod
+            - watchedMinutesPerPeriod
+          properties:
+            uploadSecondsPerPeriod:
+              type:
+                - integer
+                - 'null'
+            watchedMinutesPerPeriod:
+              type:
+                - integer
+                - 'null'
+        cap:
+          type: object
+          required:
+            - uploadSecondsPerPeriod
+            - watchedMinutesPerPeriod
+          properties:
+            uploadSecondsPerPeriod:
+              type:
+                - integer
+                - 'null'
+              description: The upload limit in force (3x included when on, included when off).
+            watchedMinutesPerPeriod:
+              type:
+                - integer
+                - 'null'
+              description: From the watching meter row. Null means no watch cap.
+    PayAsYouGoPrice:
+      type: object
+      description: |
+        One meter's Pay-As-You-Go price. Invoices are VAT 0 today, so
+        `vatIncluded` is false.
+      required:
+        - amountHalalas
+        - currency
+        - unit
+        - vatIncluded
+      properties:
+        amountHalalas:
+          type: integer
+          description: |
+            Halalas per unit: 500 = 5.00 SAR per 1,000 watched minutes;
+            1800 = 18.00 SAR per encoded hour; 250 = 2.50 SAR per uploaded hour.
+          examples:
+            - 500
+        currency:
+          type: string
+          enum:
+            - SAR
+        unit:
+          type: string
+          enum:
+            - per_1000_watched_minutes
+            - per_encoded_hour
+            - per_uploaded_hour
+        vatIncluded:
+          type: boolean
+          description: False today — invoices are VAT 0, so the shown price has no VAT in it.
+    PayAsYouGoProcessingSetting:
+      type: object
+      required:
+        - meter
+        - enabled
+        - supported
+        - plan
+        - included
+        - cap
+        - safetyCapMultiplier
+        - price
+      properties:
+        meter:
+          type: string
+          enum:
+            - processing
+        enabled:
+          type: boolean
+          description: False means a hard stop at the included encoded seconds.
+        supported:
+          type: boolean
+          description: False when the plan has no processing Pay-As-You-Go (Free and Pilot).
+        plan:
+          type: object
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        included:
+          type: object
+          required:
+            - encodedSeconds
+          properties:
+            encodedSeconds:
+              type:
+                - integer
+                - 'null'
+        cap:
+          type: object
+          required:
+            - encodedSeconds
+          properties:
+            encodedSeconds:
+              type:
+                - integer
+                - 'null'
+              description: Where encoding stops; the included seconds when off, the safety cap when on.
+        safetyCapMultiplier:
+          type: integer
+          description: The cap is this multiple of the included encoded seconds.
+        price:
+          description: The plan's approved rate for encoding, or `null` when no price applies (Free, Pilot).
+          oneOf:
+            - $ref: '#/components/schemas/PayAsYouGoPrice'
+            - type: 'null'
+    PayAsYouGoUploadSetting:
+      type: object
+      required:
+        - meter
+        - enabled
+        - supported
+        - plan
+        - included
+        - cap
+        - safetyCapMultiplier
+        - price
+      properties:
+        meter:
+          type: string
+          enum:
+            - upload
+        enabled:
+          type: boolean
+          description: False means a hard stop at the included upload hours.
+        supported:
+          type: boolean
+          description: False when the plan has no upload Pay-As-You-Go (Free and Pilot).
+        plan:
+          type: object
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        included:
+          type: object
+          required:
+            - uploadSecondsPerPeriod
+          properties:
+            uploadSecondsPerPeriod:
+              type:
+                - integer
+                - 'null'
+        cap:
+          type: object
+          required:
+            - uploadSecondsPerPeriod
+          properties:
+            uploadSecondsPerPeriod:
+              type:
+                - integer
+                - 'null'
+              description: The upload limit in force (3x included when on, included when off).
+        safetyCapMultiplier:
+          type: integer
+          description: The cap is this multiple of the included upload seconds.
+        price:
+          description: The plan's approved rate for upload hours, or `null` when no price applies (Free, Pilot).
+          oneOf:
+            - $ref: '#/components/schemas/PayAsYouGoPrice'
+            - type: 'null'
+    WatchingPayAsYouGoSetting:
+      type: object
+      required:
+        - meter
+        - enabled
+        - supported
+        - plan
+        - included
+        - cap
+        - safetyCap
+        - price
+      properties:
+        meter:
+          type: string
+          enum:
+            - watching
+        enabled:
+          type: boolean
+          description: False means a hard stop at the included watch minutes.
+        supported:
+          type: boolean
+          description: False when the plan has no watch-time Pay-As-You-Go (Free, Starter and Pilot).
+        plan:
+          type: object
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        included:
+          type: object
+          required:
+            - watchedMinutesPerPeriod
+          properties:
+            watchedMinutesPerPeriod:
+              type:
+                - integer
+                - 'null'
+              description: From the meter row when set, else the plan catalog.
+        cap:
+          type: object
+          required:
+            - watchedMinutesPerPeriod
+          properties:
+            watchedMinutesPerPeriod:
+              type:
+                - integer
+                - 'null'
+              description: Where playback stops. Null means no cap.
+        safetyCap:
+          type: object
+          required:
+            - watchedMinutesPerPeriod
+          properties:
+            watchedMinutesPerPeriod:
+              type:
+                - integer
+                - 'null'
+              description: The meter row's own safety cap; never a shared 3x.
+        price:
+          description: The plan's approved rate for watch time, or `null` when no price applies (Free, Starter, Pilot).
+          oneOf:
+            - $ref: '#/components/schemas/PayAsYouGoPrice'
+            - type: 'null'
     AccountPlan:
       type: object
       required:
@@ -4561,6 +5130,116 @@ components:
           description: |
             `used / included * 100`, rounded to two decimals. Can exceed `100`
             on pay-as-you-go overage. `null` when there is no limit.
+    UsageBreakdown:
+      type: object
+      required:
+        - meter
+        - month
+        - unit
+        - total
+        - byProject
+        - byVideo
+        - byOperation
+        - other
+      properties:
+        meter:
+          type: string
+          enum:
+            - upload_hours
+            - processed_hours
+            - stored_hours
+            - watched_minutes
+        month:
+          type: string
+          description: The UTC month, `YYYY-MM`.
+          example: 2026-11
+        unit:
+          type: string
+          enum:
+            - hours
+            - minutes
+        total:
+          type: number
+          description: Same number as the summary's `used` for this meter.
+        byProject:
+          type: array
+          description: Top 10 projects by quantity, largest first.
+          maxItems: 10
+          items:
+            type: object
+            required:
+              - projectId
+              - name
+              - quantity
+              - share
+            properties:
+              projectId:
+                type: string
+              name:
+                type:
+                  - string
+                  - 'null'
+              quantity:
+                type: number
+              share:
+                type: number
+                description: Percent of `total`, rounded to two decimals.
+        byVideo:
+          type: array
+          description: Top 10 videos by quantity, largest first.
+          maxItems: 10
+          items:
+            type: object
+            required:
+              - videoId
+              - title
+              - quantity
+            properties:
+              videoId:
+                type: string
+              title:
+                type:
+                  - string
+                  - 'null'
+              quantity:
+                type: number
+        byOperation:
+          type: array
+          description: The operation that recorded this meter's usage.
+          items:
+            type: object
+            required:
+              - operation
+              - quantity
+              - share
+            properties:
+              operation:
+                type: string
+                enum:
+                  - upload
+                  - processing
+                  - storage
+                  - playback
+              quantity:
+                type: number
+              share:
+                type: number
+        other:
+          type: object
+          description: Everything past the top 10, so nothing is silently dropped.
+          required:
+            - projectQuantity
+            - projectShare
+            - videoQuantity
+          properties:
+            projectQuantity:
+              type: number
+            projectShare:
+              type: number
+              description: |
+                `byProject` shares plus this share add up to 100%.
+            videoQuantity:
+              type: number
     Checkout:
       type: object
       required:

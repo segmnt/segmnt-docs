@@ -154,6 +154,28 @@ Notes:
   <img src="/images/screenshots/dashboard-usage.png" alt="The Usage and billing page in the segmnt dashboard: four cards for Uploaded 1 h, Encoded 1.5 h, Stored 1.5 h and Watched 842 min, each with an Included and Remaining line, and a breakdown by project and by video below." />
 </Frame>
 
+## Pay-as-you-go switches and usage breakdown
+
+These routes need a signed-in dashboard session. An API key does not work on
+them.
+
+Each meter has its own switch. Off means a hard stop at the included amount. On
+means you can go past it, up to the meter's cap.
+
+| Route | What it does |
+| --- | --- |
+| `GET`, `PATCH /v1/account/billing/pay-as-you-go/watching` | Watch time (Pro and Agency) |
+| `GET`, `PATCH /v1/account/billing/pay-as-you-go/processing` | Encoded hours |
+| `GET`, `PATCH /v1/account/billing/pay-as-you-go/upload` | Uploaded hours |
+| `GET`, `PATCH /v1/account/billing/pay-as-you-go` | All three meters at once |
+| `GET /v1/usage/breakdown?meter=watched_minutes` | What used one meter, by project and video |
+
+To change a switch, send `{"enabled": true}` or `{"enabled": false}`. If your
+plan does not have the meter, turning it on answers `409 payg_not_available`.
+The automatic charge for usage past your plan is **Coming soon**.
+
+The fields of each answer are in the [API reference](/api-overview).
+
 ## 3. Limits
 
 | Limit | Free | Pilot (30 days) | Paid |
