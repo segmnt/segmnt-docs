@@ -2019,6 +2019,10 @@ paths:
         with `code: connection_test_failed` and the per-check results in
         `checks`; nothing is stored. Sending a new key replaces the old one
         only when the same test passes. Credentials are write-only.
+        While setup is not open yet, every request from a plan that includes
+        original moves answers `403` with `code: feature_coming_soon`; nothing
+        is read, tested or stored. `features.originalMove.setupOpen` on
+        `GET /v1/billing/plan` says whether it is open.
       requestBody:
         required: true
         content:
@@ -2041,7 +2045,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: The plan does not include original moves (`code` is `feature_not_available`), or the session role may not write.
+          description: The plan does not include original moves (`code` is `feature_not_available`), setup is not open yet (`code` is `feature_coming_soon`), or the session role may not write.
           content:
             application/problem+json:
               schema:
@@ -4941,7 +4945,11 @@ components:
       type: object
       required:
         - available
+        - setupOpen
       properties:
         available:
           type: boolean
           description: True on Pro and Agency (active plan); no add-on switch.
+        setupOpen:
+          type: boolean
+          description: True when a destination can be saved. False while the feature is coming soon.
