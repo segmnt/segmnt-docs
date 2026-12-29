@@ -40,7 +40,20 @@
           { "label": "Home", "href": "https://segmnt.cloud" },
           { "label": "Pricing", "href": "https://segmnt.cloud/pricing" },
           { "label": "Use cases", "href": "https://segmnt.cloud/use-cases" },
-          { "label": "Compare", "href": "https://segmnt.cloud/compare" }
+          { "label": "Compare", "href": "https://segmnt.cloud/compare" },
+          { "label": "Try in 10 minutes", "href": "https://segmnt.cloud/try" }
+        ]
+      },
+      {
+        "header": "Guides",
+        "items": [
+          { "label": "Protect course videos", "href": "https://segmnt.cloud/guides/protect-course-videos-from-download" },
+          { "label": "YouTube unlisted vs signed", "href": "https://segmnt.cloud/guides/youtube-unlisted-vs-signed-playback" },
+          { "label": "Courses in Saudi Arabia", "href": "https://segmnt.cloud/guides/video-hosting-for-online-courses-in-saudi-arabia" },
+          { "label": "Protect WordPress videos", "href": "https://segmnt.cloud/guides/protect-wordpress-course-videos" },
+          { "label": "Protect Moodle videos", "href": "https://segmnt.cloud/guides/protect-moodle-videos-from-download" },
+          { "label": "Vimeo alternative", "href": "https://segmnt.cloud/alternatives/vimeo" },
+          { "label": "Arabic LMS video", "href": "https://segmnt.cloud/video-hosting-for-arabic-lms" }
         ]
       }
     ]
