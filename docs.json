@@ -52,6 +52,8 @@
           { "label": "Courses in Saudi Arabia", "href": "https://segmnt.cloud/guides/video-hosting-for-online-courses-in-saudi-arabia" },
           { "label": "Protect WordPress videos", "href": "https://segmnt.cloud/guides/protect-wordpress-course-videos" },
           { "label": "Protect Moodle videos", "href": "https://segmnt.cloud/guides/protect-moodle-videos-from-download" },
+          { "label": "VdoCipher alternative", "href": "https://segmnt.cloud/guides/vdocipher-alternative" },
+          { "label": "Mux alternative", "href": "https://segmnt.cloud/guides/mux-alternative" },
           { "label": "Vimeo alternative", "href": "https://segmnt.cloud/alternatives/vimeo" },
           { "label": "Arabic LMS video", "href": "https://segmnt.cloud/video-hosting-for-arabic-lms" }
         ]
